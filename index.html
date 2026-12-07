@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Undertow Character Builder</title>
   <style>
     @font-face { font-family: "Trade Winds"; src: url("./fonts/trade-winds.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
@@ -234,7 +234,7 @@
     /* locked */
     .perk-node[aria-disabled="true"] { opacity: .82; cursor: not-allowed; background: #fbf9f4; }
     /* ready to take */
-    .perk-node[aria-disabled="false"] { opacity: 1; cursor: url("./assets/dagger-cursor.svg") 5 2, pointer; border-color: #d3b77f; border-left-color: var(--gold); }
+    .perk-node[aria-disabled="false"] { opacity: 1; border-color: #d3b77f; border-left-color: var(--gold); }
     .perk-node[aria-disabled="false"]::after { content: "Ready"; background: #f8ebc9; color: #7c5a14; }
     .perk-node[aria-disabled="false"]:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 18px #754c2422; }
     /* on the route to something you want */
@@ -255,6 +255,60 @@
     #custom-perk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; align-items: start; justify-items: stretch; }
     #custom-perk-list:empty { display: none; }
 
+
+    /* ---------- Cursors: runed arrow, bone hand for anything clickable ---------- */
+    html, body, * { cursor: url("./assets/cursor-arrow.png") 3 0, auto; cursor: image-set(url("./assets/cursor-arrow.png") 1x, url("./assets/cursor-arrow-2x.png") 2x) 3 0, auto; }
+    button:not(:disabled), select, summary, a[href], label.choice, label.choice span, input[type="range"], input[type="radio"], input[type="checkbox"], .perk-node:not([aria-disabled="true"]) {
+      cursor: url("./assets/cursor-hand.png") 5 0, pointer; cursor: image-set(url("./assets/cursor-hand.png") 1x, url("./assets/cursor-hand-2x.png") 2x) 5 0, pointer;
+    }
+    input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), textarea { cursor: text; }
+    button:disabled, .perk-node[aria-disabled="true"] { cursor: url("./assets/cursor-arrow.png") 3 0, not-allowed; cursor: image-set(url("./assets/cursor-arrow.png") 1x, url("./assets/cursor-arrow-2x.png") 2x) 3 0, not-allowed; }
+
+    /* ---------- Inventory / armory ---------- */
+    .inventory-heading { margin: 28px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--accent-dark); font-size: 1.05rem; }
+    #inventory-screen > .perk-status + section .inventory-heading { border-top: 0; padding-top: 0; margin-top: 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+    .chip { padding: 3px 9px; border-radius: 999px; background: #efe9dd; color: #5d513f; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+    .equipment-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .equipment-tab { flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; border-color: var(--line-strong); background: #fff; color: var(--accent-dark); font: 700 .82rem var(--font-serif); }
+    .equipment-tab:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+    .equipment-tab[aria-pressed="true"], .equipment-tab[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--accent-dark); background: var(--accent); color: #fff; }
+    .equipment-shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+    .shop-card, .owned-card { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .shop-card h3, .owned-card h3 { margin: 0; font-size: .98rem; }
+    .shop-card .inventory-description, .owned-card .inventory-description { font-size: .86rem; }
+    .inventory-weapon-stats { color: var(--accent-dark); }
+    .shop-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .shop-foot button { padding: 8px 16px; }
+    .cost, .cost-pill { color: var(--accent-dark); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+    .cost-pill { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); font-size: .8rem; }
+    .equipment-owned { display: grid; gap: 12px; }
+    .owned-card { border-left: 4px solid var(--accent); background: var(--panel); }
+    .owned-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .owned-head .inventory-source { margin: 2px 0 0; }
+    .owned-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .owned-controls label { display: grid; gap: 4px; margin: 0; font-size: .8rem; color: var(--muted); }
+    .owned-controls select { padding: 9px 10px; }
+    .trait-note { margin: 0; color: #51493d; font-size: .82rem; line-height: 1.45; }
+    .owned-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .owned-actions button { padding: 8px 14px; font-size: .85rem; }
+    button.secondary { border-color: var(--line-strong); background: #fff; color: var(--accent-dark); }
+    button.secondary:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    button.danger { margin-left: auto; border-color: #e4c3bf; background: #fff; color: var(--danger); }
+    button.danger:hover:not(:disabled) { border-color: var(--danger); background: #fbeceb; }
+    .qty-stepper { display: inline-flex; align-items: center; gap: 10px; }
+    .qty-stepper button { width: 38px; height: 38px; padding: 0; font-size: 1.1rem; }
+    .qty { min-width: 96px; text-align: center; font-weight: 700; font-size: .9rem; }
+    .equipment-reference { margin: 24px 0 20px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .equipment-reference summary { font-weight: 700; color: var(--accent-dark); }
+    .equipment-reference h3 { margin: 18px 0 6px; font-size: .92rem; }
+    .reference-list { display: grid; gap: 2px 14px; grid-template-columns: max-content 1fr; margin: 0; font-size: .85rem; }
+    .reference-list dt { font-weight: 700; }
+    .reference-list dd { margin: 0 0 6px; color: #51493d; }
+
+    /* ---------- Perk requirement labels (small screens) ---------- */
+    .perk-requires { display: none; color: var(--muted); font-size: .72rem; font-style: italic; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 720px) {
       body { padding: 14px 10px 40px; gap: 14px; }
@@ -271,6 +325,37 @@
       .stat-row, .skill-row { grid-template-columns: minmax(0, 1fr) 96px; }
       .final-skill-header, .final-skill-row { grid-template-columns: minmax(80px, 1.2fr) repeat(3, minmax(0, .7fr)); gap: 4px; font-size: .78rem; }
       .time-period-controls { gap: 8px; }
+    }
+
+    /* ---------- Phones and touch ---------- */
+    html { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    body { min-height: 100vh; min-height: 100dvh; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); padding-bottom: max(56px, env(safe-area-inset-bottom)); }
+    @media (pointer: coarse) { button, select, input:not([type="radio"]):not([type="checkbox"]):not([type="range"]) { min-height: 44px; } }
+    @media (max-width: 720px) {
+      input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea { font-size: 16px; }
+      .perk-status { top: max(8px, env(safe-area-inset-top)); font-size: .82rem; padding: 9px 12px; }
+      .cryptex-picker, .equipment-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 10px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .cryptex-picker::-webkit-scrollbar, .equipment-tabs::-webkit-scrollbar { display: none; }
+      .tree-choice-button, .equipment-tab { scroll-snap-align: start; white-space: nowrap; }
+      .equipment-shop { grid-template-columns: 1fr; }
+      .reference-list { grid-template-columns: 1fr; }
+      .reference-list dd { margin-bottom: 10px; }
+    }
+    @media (max-width: 560px) {
+      /* Perk trees become a simple top-to-bottom list: each card says what it requires, so the branch lines are not needed. */
+      .perk-tree { gap: 14px; margin-bottom: 18px; }
+      .perk-tree > .perk-branch-art { display: none; }
+      .perk-requires { display: block; }
+      .perk-level, .perk-fork, .perk-trifork, .perk-subfork { gap: 14px; }
+      .perk-lane { gap: 14px; }
+      .perk-fork > .perk-lane { padding-left: 12px; border-left: 2px dashed var(--line-strong); }
+      #throw-perk-tree .perk-fork > .perk-lane:first-child, #firearm-perk-tree .perk-fork > .perk-lane:first-child, #archer-perk-tree .perk-fork > .perk-lane:first-child,
+      #throw-perk-tree .perk-fork > .perk-lane:last-child, #firearm-perk-tree .perk-fork > .perk-lane:last-child, #archer-perk-tree .perk-fork > .perk-lane:last-child { order: 0; }
+      .perk-node { padding: 12px 12px 12px 14px; }
+      .perk-name { padding-right: 70px; }
+      .perk-description { font-size: .9rem; }
+      .owned-head { flex-direction: column; gap: 6px; }
+      .shop-foot button, .owned-actions button { min-height: 44px; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -419,7 +504,7 @@
       <p class="intro">Each skill starts at its category value and cannot go below it or exceed 80. Distribute 100 + your full Knowledge value in bonus points across skills or reserve points for perks later. Enter whole numbers only.</p>
       <form id="skills-form">
         <div id="skill-groups"></div>
-        <div class="skill-row"><label for="reserve-points">Reserve for perks later</label><input id="reserve-points" type="number" min="0" step="1" value="0" required></div>
+        <div class="skill-row"><label for="reserve-points">Reserve for perks and equipment</label><input id="reserve-points" type="number" min="0" step="1" value="0" required></div>
         <p class="allocation-total" id="allocation-total" aria-live="polite"></p>
         <p id="skills-error" class="error" role="alert"></p>
         <button id="skills-continue" type="submit" disabled>Continue</button>
@@ -487,7 +572,7 @@
       <div id="bludgeon-perk-tree" class="perk-tree" aria-label="Bludgeon perk tree">
         <div class="perk-level">
           <button class="perk-node" type="button" data-perk="bludgeon-up-close" aria-pressed="false">
-            <span class="perk-name">Up close and personal</span><span class="perk-description">You have a blunt melee weapon.</span><span class="perk-cost">Cost: 5 points</span>
+            <span class="perk-name">Up close and personal</span><span class="perk-description">You have the training to use a blunt melee weapon.</span><span class="perk-cost">Cost: 5 points</span>
           </button>
         </div>
         <div class="perk-trifork">
@@ -545,7 +630,7 @@
       <div id="firearm-perk-tree" class="perk-tree" aria-label="Modern firearm perk tree">
         <div class="perk-level">
           <button class="perk-node" type="button" data-perk="second-amendment" aria-pressed="false">
-            <span class="perk-name">Second amendment</span><span class="perk-description">You have a handgun and 15 bullets.</span><span class="perk-cost">Cost: 5 points</span>
+            <span class="perk-name">Second amendment</span><span class="perk-description">You have the training to use a handgun.</span><span class="perk-cost">Cost: 5 points</span>
           </button>
         </div>
         <div class="perk-fork">
@@ -559,7 +644,7 @@
                   <span class="perk-name">Sure shot</span><span class="perk-description">Once per instance of danger you can reroll either die of a percentile on a firearm roll.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="highest-caliber" aria-pressed="false">
-                  <span class="perk-name">Highest caliber</span><span class="perk-description">You have a sniper rifle, 15 bullets and a case for it.</span><span class="perk-cost">Cost: 5 points</span>
+                  <span class="perk-name">Highest caliber</span><span class="perk-description">You have the training to use a sniper rifle.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
               </div>
               <div class="perk-lane">
@@ -592,7 +677,7 @@
             <div class="perk-fork">
               <div class="perk-lane">
                 <button class="perk-node" type="button" data-perk="spray-and-pray" aria-pressed="false">
-                  <span class="perk-name">Spray and pray</span><span class="perk-description">You have an SMG and 45 bullets.</span><span class="perk-cost">Cost: 5 points</span>
+                  <span class="perk-name">Spray and pray</span><span class="perk-description">You have the training to use an SMG.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="quick-aim" aria-pressed="false">
                   <span class="perk-name">Quick aim</span><span class="perk-description">On a firearm with multiple shots per round you can switch targets between shots.</span><span class="perk-cost">Cost: 10 points</span>
@@ -603,7 +688,7 @@
               </div>
               <div class="perk-lane">
                 <button class="perk-node" type="button" data-perk="higher-caliber" aria-pressed="false">
-                  <span class="perk-name">Higher Caliber</span><span class="perk-description">You have a shotgun and 15 bullets.</span><span class="perk-cost">Cost: 5 points</span>
+                  <span class="perk-name">Higher Caliber</span><span class="perk-description">You have the training to use a shotgun.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="shotgun-specialist" aria-pressed="false">
                   <span class="perk-name">Shotgun specialist</span><span class="perk-description">If there is more than one enemy within five feet of another while using a shotgun, you may inflict the damage to all enemies within that radius.</span><span class="perk-cost">Cost: 10 points</span>
@@ -718,7 +803,7 @@
       <div id="sword-perk-tree" class="perk-tree" aria-label="Sword perk tree">
         <div class="perk-level">
           <button class="perk-node" type="button" data-perk="swordsman" aria-pressed="false">
-            <span class="perk-name">Swordsman</span><span class="perk-description">You own a sword.</span><span class="perk-cost">Cost: 5 points</span>
+            <span class="perk-name">Swordsman</span><span class="perk-description">You have the training to use a sword.</span><span class="perk-cost">Cost: 5 points</span>
           </button>
         </div>
         <div class="perk-trifork">
@@ -749,7 +834,7 @@
               <span class="perk-name">Dirt in the eyes</span><span class="perk-description">You can throw something into the opponent's eyes to blind them, giving them +10 to hit with a melee weapon and +15 with a ranged weapon.</span><span class="perk-cost">Cost: 5 points</span>
             </button>
             <button class="perk-node" type="button" data-perk="offhand-knife" aria-pressed="false">
-              <span class="perk-name">Offhand knife</span><span class="perk-description">If you miss a sword attack, you can make an attack with this knife. Its damage die is 1d4.</span><span class="perk-cost">Cost: 5 points</span>
+              <span class="perk-name">Offhand knife</span><span class="perk-description">You have the training to use an offhand knife. If you miss a sword attack, you can make an attack with it. Its damage die is 1d4.</span><span class="perk-cost">Cost: 5 points</span>
             </button>
             <button class="perk-node" type="button" data-perk="sword-grapple" aria-pressed="false">
               <span class="perk-name">Grapple</span><span class="perk-description">While in a bind, you can roll Strongarm to try to grapple the other person.</span><span class="perk-cost">Cost: 5 points</span>
@@ -881,9 +966,25 @@
     <section id="inventory-screen" hidden>
       <button class="back-button" type="button" data-back="perks-screen" aria-label="Back to perks">←</button>
       <h1>Inventory</h1>
-      <p class="intro">Items granted by your selected perks appear here.</p>
-      <div id="perk-inventory-list" class="inventory-list" aria-live="polite"></div>
-      
+      <p class="intro">Your perks give you training, not gear. Spend your unused points here on weapons, armor, equipment and ammunition.</p>
+      <p id="equipment-status" class="perk-status" role="status" aria-live="polite"></p>
+      <section id="perk-grants-section" hidden>
+        <h2 class="inventory-heading">Granted by your perks</h2>
+        <div id="perk-inventory-list" class="inventory-list" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2 class="inventory-heading">Your equipment</h2>
+        <div id="equipment-owned" class="equipment-owned" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2 class="inventory-heading">Armory</h2>
+        <div id="equipment-tabs" class="equipment-tabs" role="group" aria-label="Armory categories"></div>
+        <div id="equipment-shop" class="equipment-shop"></div>
+      </section>
+      <details class="equipment-reference">
+        <summary>Quality and tag reference</summary>
+        <div id="equipment-reference-body"></div>
+      </details>
       <button id="inventory-continue-button" type="button">Continue to Final Changes</button>
     </section>
 
@@ -1079,32 +1180,13 @@
         { name: 'Chloroform', doses: 5, description: 'If you stay grappled to someone for 3 rounds, you can put them to sleep with this poison.' },
         { name: 'Cyanide', doses: 1, description: 'Deals 1d12 damage.' }
       ] }],
-      'bludgeon-up-close': [{ name: 'Blunt Melee weapon', choicePrompt: 'Choose a Blunt Melee weapon', description: 'Choose one weapon from the Blunt Melee category.', weapon: true, choices: [
-        ...meleeWeaponOptions.slice(0, 2)
-      ] }],
       thrower: [1, 2, 3].map((number) => ({ name: `Thrown weapon ${number}`, choicePrompt: 'Choose a thrown weapon', description: 'Choose one of your three thrown weapons.', weapon: true, choices: [
         { name: 'Discus', damageDice: '1d4', range: '4', tags: 'Blunt, Thrown', description: 'Made by the ancient Greeks, it makes a better test of strength than a weapon.' },
         { name: 'Throwing knife', damageDice: '1d6', range: '5', tags: 'Sharp', description: 'A small dagger made to stick when thrown at an enemy.' },
         { name: 'Shotput', damageDice: '1d8', range: '3', tags: '', requirement: 'Requires a hard success to throw.', description: 'An unwieldy heavy ball; the only way this makes a good weapon is if it was shot from a cannon.' }
       ] })),
-      'second-amendment': [
-        { name: 'Handgun', weapon: true, damageDice: '1d6', range: '4', tags: 'Concealable', description: 'A reliable pistol.' },
-        { name: 'Handgun ammunition (15 bullets)', ammunition: true, description: 'Handgun ammunition.' }
-      ],
-      'highest-caliber': [
-        { name: 'Sniper rifle', weapon: true, damageDice: '1d12', range: '10', special: 'Takes one round to aim and another to fire.', description: 'A long range weapon made to deal massive amounts of damage from far away.' },
-        { name: 'Sniper rifle ammunition (15 bullets)', ammunition: true, description: 'Sniper rifle ammunition.' }
-      ],
       'forty-seven': [{ name: 'Pistol silencer', attachment: true, special: 'While in Inventory, it adds the Stealthy tag to any handguns.', description: 'A modification for a pistol which makes it practically silent.' }],
       oswald: [{ name: 'Sniper rifle silencer', attachment: true, special: 'Adds the Silent tag to the sniper rifle.', description: 'The silencer makes the sniper silent and almost stealthy, and the shooter almost undetectable from sound.' }],
-      'spray-and-pray': [
-        { name: 'SMG', weapon: true, damageDice: '1d4-1 (minimum 1)', range: '3', description: 'A fast firing weapon which shoots three bullets per round.' },
-        { name: 'SMG ammunition (45 bullets)', ammunition: true, description: 'SMG ammunition.' }
-      ],
-      'higher-caliber': [
-        { name: 'Shotgun', weapon: true, damageDice: '2d4', range: '2', tags: 'Breach weapon', description: 'A powerful shotgun which does a lot of damage.' },
-        { name: 'Shotgun ammunition (15 shells)', ammunition: true, description: 'Shotgun Shells.' }
-      ],
       'secondary-weapon-attachment': [{ name: 'Secondary weapon attachment', attachment: true, choicePrompt: 'Choose an attached secondary weapon', description: 'Choose one secondary weapon attachment.', weapon: true, choices: [
         { name: 'Grenade launcher', damageDice: '1d10', range: '5', special: 'Takes one round to load, even with Quick Reload.', description: 'An underbarrel weapon which can launch grenades.' },
         { name: 'Non-lethal secondary: Net gun', damageDice: 'No damage', range: '2 squares', special: 'On a successful hit, grapple the target with a net.', description: 'A net gun which allows you to tangle your enemies.' },
@@ -1116,18 +1198,291 @@
         { name: 'Arrows (20)', ammunition: true, description: 'Arrows.' }
       ],
       craftsman: [{ name: 'Basic crafting tools', description: 'Tools which can be used to repair or create armor and places to carry things.' }],
-      swordsman: [{ name: 'Sword', weapon: true, damageDice: '1d6', range: 'Melee', tags: 'Bindable, Stealthy', description: 'A reliable sword.' }],
-      'offhand-knife': [{ name: 'Offhand knife', weapon: true, damageDice: '1d4', range: 'Melee', tags: 'Concealable, Bindable, Offhand, Stealthy', description: 'A reliable knife able to be used in the offhand with another weapon.' }],
       'drivers-license': [{ name: 'Car', description: 'A regular reliable commuter car, might not be flashy but it will get you there.' }],
       harley: [{ name: 'Motorcycle', description: 'A nice motorcycle which allows you more options than a car.' }]
     };
+
+    // ---------- Armory: equipment catalog, quality and traits ----------
+    // Cost is in points. Items with cost 0 had no price in the rules text yet, so they show as Free: edit `cost` to change that.
+    const equipmentQualities = [
+      { id: 'shoddy', label: 'Shoddy', traits: 0, rule: 'Half cost. Whenever you use this item, roll 1d8; on a 1 the item breaks. It may be repairable, depending on the item.' },
+      { id: 'standard', label: 'Standard', traits: 0, rule: 'Regular cost. The normal version of the item.' },
+      { id: 'good', label: 'Good', traits: 1, rule: '+5 cost. You also acquire one trait for it.' },
+      { id: 'masterpiece', label: 'Masterpiece', traits: 2, rule: '+5 more cost (+10 total). You acquire one additional trait.' },
+      { id: 'relic', label: 'Relic', traits: 3, rule: '+5 more cost (+15 total). You acquire another additional trait.' }
+    ];
+    const equipmentTraits = [
+      { id: 'honed', name: 'Well honed edge', description: 'Deals 1d4 extra damage.', weaponOnly: true },
+      { id: 'high-quality', name: 'High quality', description: '-5 to checks using this item.' },
+      { id: 'collapsable', name: 'Collapsable', description: "Doesn't take up space in your inventory." },
+      { id: 'light', name: 'Light', description: 'Add +1 to your move while carrying this item (does not stack with other items).' },
+      { id: 'lucky', name: 'Lucky item', description: 'Reroll one check with this item per day.', noFirearms: true }
+    ];
+    const equipmentTagGlossary = [
+      { tag: 'Melee', text: '-10 to brawl with this weapon, and if you match on a brawl roll with another sword you are in a bind. A bind makes both people grappled until one rolls higher than the other on strongarm, on turn' },
+      { tag: 'Blunt', text: '-5 armor points whenever you strike with this weapon.' },
+      { tag: 'Quiet', text: 'Can be used stealthily.' },
+      { tag: 'Concealable', text: 'Can be held back when searched.' },
+      { tag: 'Offhand', text: 'Can be wielded with another offhand weapon.' },
+      { tag: 'Ranged', text: 'Can be used outside of melee range. Range is listed in squares.' },
+      { tag: 'Throwable', text: 'Able to be used thrown easily.' },
+      { tag: 'Two handed', text: 'Cannot be used with any other weapon.' },
+      { tag: 'Worn', text: 'Can be worn on the body.' }
+    ];
+    const equipmentCategories = [
+      { id: 'sharps', label: 'Swords & sharps' },
+      { id: 'blunts', label: 'Blunts' },
+      { id: 'guns', label: 'Guns' },
+      { id: 'armor', label: 'Armor & wearables' },
+      { id: 'gear', label: 'Equipment' },
+      { id: 'ammo', label: 'Ammunition' }
+    ];
+    const equipmentCatalog = [
+      { id: 'rapier', category: 'sharps', weapon: true, name: 'Rapier', description: 'A short, light one-handed sword.', damage: '1d6', tags: ['Offhand', 'Sharp', 'Quiet'], cost: 10 },
+      { id: 'longsword', category: 'sharps', weapon: true, name: 'Longsword', description: 'A standard sword.', damage: '1d8', tags: ['Sharp', 'Two handed', 'Quiet', 'Melee'], cost: 10 },
+      { id: 'greatsword', category: 'sharps', weapon: true, name: 'Greatsword', description: 'A large two-handed weapon.', damage: '1d10', tags: ['Sharp', 'Two handed'], cost: 15 },
+      { id: 'combat-knife', category: 'sharps', weapon: true, name: 'Combat knife', description: 'A medium-sized dagger.', damage: '1d4', tags: ['Sharp', 'Concealable', 'Quiet', 'Offhand'], cost: 5 },
+      { id: 'hatchet', category: 'sharps', weapon: true, name: 'Hatchet', description: 'Can be thrown or used in melee.', damage: '1d6 (1d8 thrown)', tags: ['Sharp', 'Throwable'], cost: 5 },
+      { id: 'club', category: 'blunts', weapon: true, name: 'Club', description: 'A standard bludgeoning weapon.', damage: '1d6', tags: ['Blunt', 'Quiet', 'Two handed'], cost: 5 },
+      { id: 'baton', category: 'blunts', weapon: true, name: 'Baton', description: 'A smaller brother of the club.', damage: '1d4', tags: ['Blunt', 'Quiet', 'Concealable', 'Offhand'], cost: 5 },
+      { id: 'handgun', category: 'guns', weapon: true, firearm: true, name: 'Handgun', description: 'A standard-issue handgun.', damage: '1d8', tags: ['Offhand', 'Concealable', 'Ranged (6)'], cost: 10 },
+      { id: 'sniper-rifle', category: 'guns', weapon: true, firearm: true, name: 'Sniper rifle', description: 'A large, bulky weapon for very long, damaging shots. Takes two rounds to shoot: one to aim, the other to fire.', damage: '2d8', tags: ['Two handed', 'Ranged (12)'], cost: 20 },
+      { id: 'hunting-rifle', category: 'guns', weapon: true, firearm: true, name: 'Hunting rifle', description: 'A rifle primarily used for hunting, but it works just as well on humans and monsters.', damage: '1d12', tags: ['Two handed', 'Ranged (8)'], cost: 15 },
+      { id: 'shotgun', category: 'guns', weapon: true, firearm: true, name: 'Shotgun', description: 'A powerful weapon meant for close range use.', damage: '2d6', tags: ['Ranged (2)', 'Two handed'], cost: 15 },
+      { id: 'smg', category: 'guns', weapon: true, firearm: true, name: 'Submachine gun', description: 'A light, compact, quick gun.', damage: '3 × (1d4-1)', tags: [], cost: 15 },
+      { id: 'plate-armor', category: 'armor', name: 'Plate armor', description: 'Plus 30 armor points.', tags: ['Worn'], cost: 25 },
+      { id: 'leather-armor', category: 'armor', name: 'Leather armor', description: 'Plus 15 armor points.', tags: ['Worn'], cost: 10 },
+      { id: 'chain-mail', category: 'armor', name: 'Chain mail', description: 'Plus 20 armor points.', tags: ['Worn'], cost: 15 },
+      { id: 'kevlar', category: 'armor', name: 'Kevlar', description: 'Plus 30 armor points, ignored by melee weapons.', tags: ['Worn'], cost: 10 },
+      { id: 'gas-mask', category: 'gear', name: 'Gas mask', description: 'Can be worn to protect against any airborne condition.', cost: 0 },
+      { id: 'rope', category: 'gear', name: 'Rope', description: 'Used to scale anything, but with a high risk of falling.', cost: 0 },
+      { id: 'watch', category: 'gear', name: 'Watch', description: 'Tells time.', cost: 0 },
+      { id: 'compass', category: 'gear', name: 'Compass', description: 'Tells direction and gives -10 to Navigate while using it.', cost: 0 },
+      { id: 'paper', category: 'gear', name: 'Paper', description: 'Can be written on with pen, pencil or charcoal.', cost: 0 },
+      { id: 'pen', category: 'gear', name: 'Pen', description: 'Can be used to write on things, or to attack in a pinch.', cost: 0 },
+      { id: 'torch', category: 'gear', name: 'Torch (or flashlight)', description: 'Can be used to see in the dark.', cost: 0 },
+      { id: 'toolbox', category: 'gear', name: 'Toolbox', description: 'Adds inventory space and gives you basic tools.', cost: 0 },
+      { id: 'climbing-gear', category: 'gear', name: 'Climbing gear', description: 'Can be used to scale anything with low risk of falling.', cost: 0 },
+      { id: 'lockpicks', category: 'gear', name: 'Lockpicks', description: 'Can be used to pick a lock.', cost: 0 },
+      { id: 'crowbar', category: 'gear', name: 'Crowbar', description: 'Can be used to pry things open, or as a weapon.', cost: 0 },
+      { id: 'smoke-bombs', category: 'gear', name: 'Smoke bombs', description: 'Obscures 6 squares in combat.', cost: 0 },
+      { id: 'flare-gun', category: 'gear', name: 'Flare gun', description: 'Emits a firework-like blast when used.', cost: 0 },
+      { id: 'ammo-handgun', category: 'ammo', stack: true, pack: '15 bullets', name: 'Handgun ammunition', description: 'Ammunition for handguns.', cost: 5 },
+      { id: 'ammo-sniper', category: 'ammo', stack: true, pack: '15 bullets', name: 'Sniper rifle ammunition', description: 'Ammunition for sniper rifles.', cost: 5 },
+      { id: 'ammo-hunting', category: 'ammo', stack: true, pack: '15 bullets', name: 'Hunting rifle ammunition', description: 'Ammunition for hunting rifles.', cost: 5 },
+      { id: 'ammo-smg', category: 'ammo', stack: true, pack: '45 bullets', name: 'SMG ammunition', description: 'Ammunition for submachine guns.', cost: 5 },
+      { id: 'ammo-shotgun', category: 'ammo', stack: true, pack: '15 shells', name: 'Shotgun shells', description: 'Shells for shotguns.', cost: 5 },
+      { id: 'ammo-arrows', category: 'ammo', stack: true, pack: '20 arrows', name: 'Arrows', description: 'Arrows for bows.', cost: 5 }
+    ];
+    const catalogById = Object.fromEntries(equipmentCatalog.map((item) => [item.id, item]));
+    let equipment = []; // { itemId, quality, traits: [], quantity }
+    let activeEquipmentCategory = 'sharps';
+
+    function qualityCost(item, qualityId) {
+      if (item.stack) return item.cost;
+      return qualityId === 'shoddy' ? Math.ceil(item.cost / 2)
+        : qualityId === 'good' ? item.cost + 5
+        : qualityId === 'masterpiece' ? item.cost + 10
+        : qualityId === 'relic' ? item.cost + 15
+        : item.cost;
+    }
+    function entryCost(entry) {
+      const item = catalogById[entry.itemId];
+      return item ? qualityCost(item, entry.quality) * (entry.quantity || 1) : 0;
+    }
+    function equipmentPointsSpent() { return equipment.reduce((total, entry) => total + entryCost(entry), 0); }
+    function equipmentRemaining() { return (Number(reserveInput.value) || 0) - perkPointsSpent(); }
+    function costText(points) { return points === 0 ? 'Free' : `${points} pt${points === 1 ? '' : 's'}`; }
+    function traitSlots(entry) { return equipmentQualities.find((q) => q.id === entry.quality)?.traits || 0; }
+    function traitById(id) { return equipmentTraits.find((trait) => trait.id === id); }
+    function h(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function chipRow(tags) {
+      const row = h('p', 'chips');
+      (tags || []).forEach((tag) => {
+        const chip = h('span', 'chip', tag);
+        const base = tag.replace(/\s*\(.*\)$/, '').toLowerCase();
+        const glossary = equipmentTagGlossary.find((entry) => entry.tag.toLowerCase() === base);
+        if (glossary) chip.title = glossary.text;
+        row.append(chip);
+      });
+      return row;
+    }
+    function addEquipment(itemId) {
+      const item = catalogById[itemId];
+      if (!item || qualityCost(item, 'standard') > equipmentRemaining()) return;
+      const existing = item.stack ? equipment.find((entry) => entry.itemId === itemId) : null;
+      if (existing) existing.quantity += 1;
+      else equipment.push({ itemId, quality: 'standard', traits: [], quantity: 1 });
+      renderEquipment();
+    }
+    function renderEquipment() {
+      const remaining = equipmentRemaining();
+      document.getElementById('equipment-status').textContent = `Equipment points: ${remaining} available · ${equipmentPointsSpent()} spent on equipment`;
+      renderOwnedEquipment(remaining);
+      renderEquipmentShop(remaining);
+      const body = document.getElementById('equipment-reference-body');
+      if (!body.dataset.ready) {
+        body.dataset.ready = '1';
+        const qualities = h('dl', 'reference-list');
+        equipmentQualities.forEach((q) => qualities.append(h('dt', '', q.label), h('dd', '', q.rule)));
+        const traits = h('dl', 'reference-list');
+        equipmentTraits.forEach((trait) => traits.append(h('dt', '', trait.name), h('dd', '', trait.description + (trait.noFirearms ? ' Not on modern firearms.' : ''))));
+        const tags = h('dl', 'reference-list');
+        equipmentTagGlossary.forEach((entry) => tags.append(h('dt', '', entry.tag), h('dd', '', entry.text)));
+        body.append(h('h3', '', 'Equipment quality'), qualities, h('h3', '', 'Traits (Good and better)'), traits, h('h3', '', 'Tags'), tags);
+      }
+    }
+    function renderOwnedEquipment(remaining) {
+      const list = document.getElementById('equipment-owned');
+      list.replaceChildren();
+      if (!equipment.length) {
+        list.append(h('p', 'inventory-empty', 'Nothing bought yet. Add items from the armory below.'));
+        return;
+      }
+      equipment.forEach((entry) => {
+        const item = catalogById[entry.itemId];
+        if (!item) return;
+        const card = h('article', 'owned-card');
+        const head = h('div', 'owned-head');
+        const title = h('div');
+        title.append(h('h3', '', item.name), h('p', 'inventory-source', equipmentCategories.find((c) => c.id === item.category)?.label || ''));
+        head.append(title, h('span', 'cost-pill', costText(entryCost(entry))));
+        card.append(head);
+        if (item.tags?.length) card.append(chipRow(item.tags));
+        if (item.damage) card.append(h('p', 'inventory-weapon-stats', `Damage: ${item.damage}`));
+        card.append(h('p', 'inventory-description', item.description));
+        const actions = h('div', 'owned-actions');
+        if (item.stack) {
+          const stepper = h('div', 'qty-stepper');
+          const minus = h('button', 'secondary', '−');
+          minus.type = 'button';
+          minus.setAttribute('aria-label', `Remove one pack of ${item.name}`);
+          minus.addEventListener('click', () => {
+            entry.quantity -= 1;
+            if (entry.quantity <= 0) equipment = equipment.filter((e) => e !== entry);
+            renderEquipment();
+          });
+          const plus = h('button', 'secondary', '+');
+          plus.type = 'button';
+          plus.setAttribute('aria-label', `Add one pack of ${item.name}`);
+          plus.disabled = item.cost > remaining;
+          plus.addEventListener('click', () => { entry.quantity += 1; renderEquipment(); });
+          stepper.append(minus, h('span', 'qty', `${entry.quantity} × ${item.pack}`), plus);
+          actions.append(stepper);
+        } else {
+          const controls = h('div', 'owned-controls');
+          const qualityLabel = h('label', '', 'Quality');
+          const select = h('select');
+          const currentCost = qualityCost(item, entry.quality);
+          equipmentQualities.forEach((q) => {
+            const option = h('option', '', `${q.label} · ${costText(qualityCost(item, q.id))}`);
+            option.value = q.id;
+            option.disabled = q.id !== entry.quality && qualityCost(item, q.id) - currentCost > remaining;
+            select.append(option);
+          });
+          select.value = entry.quality;
+          select.addEventListener('change', () => {
+            entry.quality = select.value;
+            const slots = traitSlots(entry);
+            entry.traits = Array.from({ length: slots }, (_, i) => entry.traits[i] || '');
+            renderEquipment();
+          });
+          qualityLabel.append(select);
+          controls.append(qualityLabel);
+          const slots = traitSlots(entry);
+          for (let i = 0; i < slots; i += 1) {
+            const traitLabel = h('label', '', `Trait ${i + 1}`);
+            const traitSelect = h('select');
+            const blank = h('option', '', 'Choose a trait');
+            blank.value = '';
+            traitSelect.append(blank);
+            const taken = entry.traits.filter((id, index) => id && index !== i);
+            equipmentTraits.forEach((trait) => {
+              if (trait.weaponOnly && !item.weapon) return;
+              if (trait.noFirearms && item.firearm) return;
+              if (taken.includes(trait.id)) return;
+              const option = h('option', '', trait.name);
+              option.value = trait.id;
+              traitSelect.append(option);
+            });
+            traitSelect.value = entry.traits[i] || '';
+            traitSelect.addEventListener('change', () => {
+              entry.traits = Array.from({ length: slots }, (_, index) => entry.traits[index] || '');
+              entry.traits[i] = traitSelect.value;
+              renderEquipment();
+            });
+            traitLabel.append(traitSelect);
+            controls.append(traitLabel);
+          }
+          card.append(controls);
+          card.append(h('p', 'trait-note', equipmentQualities.find((q) => q.id === entry.quality)?.rule || ''));
+          entry.traits.filter(Boolean).forEach((id) => {
+            const trait = traitById(id);
+            if (trait) {
+              const note = h('p', 'trait-note');
+              note.append(h('strong', '', trait.name), document.createTextNode(` — ${trait.description}`));
+              card.append(note);
+            }
+          });
+        }
+        const remove = h('button', 'danger', 'Remove');
+        remove.type = 'button';
+        remove.addEventListener('click', () => { equipment = equipment.filter((e) => e !== entry); renderEquipment(); });
+        actions.append(remove);
+        card.append(actions);
+        list.append(card);
+      });
+    }
+    function renderEquipmentShop(remaining) {
+      const picker = document.getElementById('equipment-tabs');
+      if (!picker.dataset.ready) {
+        picker.dataset.ready = '1';
+        equipmentCategories.forEach((category) => {
+          const button = h('button', 'equipment-tab', category.label);
+          button.type = 'button';
+          button.dataset.category = category.id;
+          button.addEventListener('click', () => { activeEquipmentCategory = category.id; renderEquipment(); });
+          picker.append(button);
+        });
+      }
+      picker.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === activeEquipmentCategory)));
+      const shop = document.getElementById('equipment-shop');
+      shop.replaceChildren();
+      equipmentCatalog.filter((item) => item.category === activeEquipmentCategory).forEach((item) => {
+        const card = h('article', 'shop-card');
+        card.append(h('h3', '', item.name));
+        if (item.tags?.length) card.append(chipRow(item.tags));
+        if (item.damage) card.append(h('p', 'inventory-weapon-stats', `Damage: ${item.damage}`));
+        card.append(h('p', 'inventory-description', item.description));
+        const foot = h('div', 'shop-foot');
+        foot.append(h('span', 'cost', item.stack ? `${costText(item.cost)} · ${item.pack}` : costText(item.cost)));
+        const add = h('button', '', item.stack ? 'Add pack' : 'Add');
+        add.type = 'button';
+        add.disabled = qualityCost(item, 'standard') > remaining;
+        add.setAttribute('aria-label', `Add ${item.name}`);
+        add.addEventListener('click', () => addEquipment(item.id));
+        foot.append(add);
+        card.append(foot);
+        shop.append(card);
+      });
+    }
     let customPerks = [];
     let selectedPerks = new Set();
     let inventoryChoices = {};
     let prerequisiteHintTarget = null;
 
-    function perkPointsSpent() {
+    // Points spent on perks only.
+    function perkOnlyPointsSpent() {
       return [...selectedPerks].reduce((total, perk) => total + (perkDefinitions[perk]?.cost || 0), 0);
+    }
+    // Everything drawn from the reserve: perks plus purchased equipment.
+    function perkPointsSpent() {
+      return perkOnlyPointsSpent() + equipmentPointsSpent();
     }
 
     function perkNames(ids) {
@@ -1135,7 +1490,9 @@
     }
 
     function renderPerkInventory() {
+      renderEquipment();
       const list = document.getElementById('perk-inventory-list');
+      const grantsSection = document.getElementById('perk-grants-section');
       list.replaceChildren();
       const acquiredItems = [];
       Object.entries(perkInventoryGrants).forEach(([perkId, items]) => {
@@ -1144,13 +1501,8 @@
         items.forEach((item) => acquiredItems.push({ ...item, sourceName }));
       });
 
-      if (!acquiredItems.length) {
-        const empty = document.createElement('p');
-        empty.className = 'inventory-empty';
-        empty.textContent = 'No inventory items have been granted by your selected perks yet.';
-        list.append(empty);
-        return;
-      }
+      grantsSection.hidden = !acquiredItems.length;
+      if (!acquiredItems.length) return;
       acquiredItems.forEach((item) => {
         const card = document.createElement('article');
         card.className = 'inventory-card';
@@ -1394,6 +1746,8 @@
       }
 
       const availablePoints = Number(reserveInput.value) || 0;
+      // If the reserve shrinks, drop equipment first so chosen perks are kept.
+      while (perkPointsSpent() > availablePoints && equipment.length) equipment.pop();
       while (perkPointsSpent() > availablePoints && selectedPerks.size) {
         selectedPerks.delete([...selectedPerks].at(-1));
         changed = true;
@@ -1427,7 +1781,7 @@
         button.classList.toggle('is-available', available);
         button.classList.toggle('needs-prerequisite', missingPrerequisites.has(perk));
       });
-      document.getElementById('perk-status').textContent = `Perk points: ${remaining} available · ${spent} spent · ${availablePoints} reserved`;
+      document.getElementById('perk-status').textContent = `Perk points: ${remaining} available · ${perkOnlyPointsSpent()} spent${equipmentPointsSpent() ? ` · ${equipmentPointsSpent()} on equipment` : ''} · ${availablePoints} reserved`;
       requestAnimationFrame(drawAllPerkBranches);
     }
 
@@ -1817,7 +2171,7 @@
       reserveRow.className = 'skill-row';
       const reserveLabel = document.createElement('label');
       reserveLabel.htmlFor = 'final-reserve';
-      reserveLabel.textContent = 'Reserve for perks later';
+      reserveLabel.textContent = 'Reserve for perks and equipment';
       finalReserve = document.createElement('input');
       finalReserve.id = 'final-reserve';
       finalReserve.type = 'number';
@@ -1879,7 +2233,7 @@
       categoryKeys.forEach((key) => {
         document.getElementById(`final-heading-${key}`).textContent = `${categories[key].label} (${categories[key].short} ${currentStats[key] || '—'})`;
       });
-      document.getElementById('final-total').textContent = `Points accounted for: ${totals.total + perkPointsSpent()} / ${fullBudget} (${perkPointsSpent()} spent on perks)`;
+      document.getElementById('final-total').textContent = `Points accounted for: ${totals.total + perkPointsSpent()} / ${fullBudget} (${perkPointsSpent()} spent on perks and equipment)`;
       const bludgeonPerks = perkNames(bludgeonPerkIds);
       const throwPerks = perkNames(throwPerkIds);
       const firearmPerks = perkNames(firearmPerkIds);
@@ -1975,6 +2329,7 @@
       weaponList.className = 'print-weapons-list';
       const attachmentGroups = new Map();
       let weaponEntries = 0;
+      const otherInventoryItems = [];
       const makeWeaponLine = (item, choice, sourceName) => {
         const details = choice || item;
         const parts = [`${details.name || item.name} (${sourceName})`];
@@ -1992,7 +2347,7 @@
         if (!selectedPerks.has(perkId)) return;
         const sourceName = document.querySelector(`.perk-node[data-perk="${perkId}"] .perk-name`)?.textContent.trim() || 'Perk';
         items.forEach((item) => {
-          if (!(item.weapon || item.attachment || item.ammunition)) return;
+          if (!(item.weapon || item.attachment || item.ammunition)) { otherInventoryItems.push({ item, sourceName }); return; }
           const choice = item.choices?.find((entry) => entry.name === inventoryChoices[item.name]);
           const line = makeWeaponLine(item, choice, sourceName);
           const li = document.createElement('li');
@@ -2008,11 +2363,25 @@
           weaponEntries += 1;
         });
       });
-      const otherInventoryItems=[];
+      const traitText = (entry) => entry.traits.filter(Boolean).map((id) => traitById(id)).filter(Boolean).map((trait) => `${trait.name} (${trait.description})`).join('; ');
+      equipment.forEach((entry) => {
+        const item = catalogById[entry.itemId];
+        if (!item) return;
+        const quality = equipmentQualities.find((q) => q.id === entry.quality)?.label;
+        if (item.weapon) {
+          const li = document.createElement('li');
+          li.textContent = [`${item.name} (${quality})`, item.damage ? `Damage: ${item.damage}` : '', item.tags?.length ? `Tags: ${item.tags.join(', ')}` : '', traitText(entry) ? `Traits: ${traitText(entry)}` : '', entry.quality === 'shoddy' ? 'Roll 1d8 on use; on a 1 it breaks.' : ''].filter(Boolean).join(' — ');
+          weaponList.append(li);
+          weaponEntries += 1;
+        } else {
+          const description = [item.description, item.stack ? '' : quality, traitText(entry) ? `Traits: ${traitText(entry)}` : '', entry.quality === 'shoddy' ? 'Roll 1d8 on use; on a 1 it breaks.' : ''].filter(Boolean).join(' · ');
+          otherInventoryItems.push({ item: { name: item.name, quantity: item.stack ? `${entry.quantity} × ${item.pack}` : undefined, description, tags: item.tags?.join(', ') }, sourceName: 'Purchased' });
+        }
+      });
 
       if (weaponEntries === 0) {
         const empty = document.createElement('li');
-        empty.textContent = 'No weapons or weapon attachments granted by selected perks.';
+        empty.textContent = 'No weapons selected.';
         weaponList.append(empty);
       }
       weapons.append(weaponList);
@@ -2404,6 +2773,7 @@
         reserve: Number(finalReserve.value) || 0,
         perks: [...selectedPerks],
         inventoryChoices: { ...inventoryChoices },
+        equipment: equipment.map((entry) => ({ ...entry, traits: [...(entry.traits || [])] })),
         customPerks: customPerks.map((perk) => ({ ...perk })),
         savedAt: new Date().toISOString()
       };
@@ -2468,6 +2838,9 @@
       customPerks.forEach(registerCustomPerk);
       selectedPerks = new Set((character.perks || []).filter((perk) => perkDefinitions[perk]));
       inventoryChoices = { ...(character.inventoryChoices || {}) };
+      equipment = (Array.isArray(character.equipment) ? character.equipment : [])
+        .filter((entry) => entry && catalogById[entry.itemId] && equipmentQualities.some((q) => q.id === entry.quality))
+        .map((entry) => ({ itemId: entry.itemId, quality: entry.quality, quantity: Math.max(1, Math.round(Number(entry.quantity) || 1)), traits: Array.isArray(entry.traits) ? entry.traits.filter((id) => traitById(id)) : [] }));
       initialStatSelects.forEach((select) => { select.value = String(stats[select.name]); });
       updateUniqueOptions(statsFields);
       buildSkills();
@@ -2543,11 +2916,23 @@
       document.getElementById('final-screen').scrollIntoView({ block: 'start' });
     });
 
+    // Warm fonts and the page border up front so print() can run synchronously inside the tap.
+    // Mobile browsers ignore print() once it has been deferred behind a promise.
+    function warmPrintAssets() {
+      try { document.fonts.load('10pt "Trade Winds"'); document.fonts.load('10pt "Libre Baskerville"'); document.fonts.load('bold 10pt "Libre Baskerville"'); } catch (error) { /* fonts API unavailable */ }
+      const border = new Image();
+      border.src = './assets/print-new-outline.png';
+    }
+    warmPrintAssets();
     document.getElementById('print-button').addEventListener('click', () => {
       updateFinalPage();
       if (document.getElementById('print-button').disabled) return;
       preparePrintSheet();
-      Promise.all([document.fonts.load('10pt "Trade Winds"'), document.fonts.load('10pt "Libre Baskerville"')]).finally(() => window.print());
+      try {
+        window.print();
+      } catch (error) {
+        document.getElementById('final-error').textContent = 'Printing is not available in this browser. Open this page in Safari or Chrome and try again.';
+      }
     });
   </script>
   <script>
@@ -2563,6 +2948,14 @@
           if (i === current) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
         });
       }
+      document.querySelectorAll('.perk-node[data-perk]').forEach((button) => {
+        const required = perkDefinitions[button.dataset.perk]?.requires || [];
+        if (!required.length) return;
+        const note = document.createElement('span');
+        note.className = 'perk-requires';
+        note.textContent = `Requires: ${required.map((id) => perkNameById(id)).join(', ')}`;
+        button.insertBefore(note, button.querySelector('.perk-cost'));
+      });
       new MutationObserver(sync).observe(document.querySelector('main'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
       sync();
     })();
