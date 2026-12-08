@@ -5,6 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Undertow Character Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=MedievalSharp&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
   <style>
     @font-face { font-family: "Trade Winds"; src: url("./fonts/trade-winds.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
     @font-face { font-family: "Libre Baskerville"; src: url("./fonts/libre-baskerville-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
@@ -27,6 +30,8 @@
       --line-strong: #cfc3ae;
       --radius: 12px;
       --shadow: 0 1px 2px #2b241a14, 0 12px 32px #2b241a14;
+      --card: #fff; --card-locked: var(--card-locked); --chip-bg: var(--chip-bg); --chip-ink: var(--chip-ink); --ready-bg: var(--ready-bg); --ready-ink: var(--ready-ink); --accent-edge: var(--accent-edge); --body-ink: var(--body-ink); --on-accent: #fff;
+      --brand-ink: var(--accent-dark); --head-muted: var(--muted); --step-off: var(--line-strong); --step-on: var(--accent); --bg-image: none;
       --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
       --font-brand: "Trade Winds", "Libre Baskerville", Georgia, serif;
@@ -42,18 +47,19 @@
       display: flex; flex-direction: column; align-items: center; gap: 18px;
       background: var(--bg); color: var(--ink); line-height: 1.5;
     }
+    .dateline { display: none; }
 
     /* ---------- App header + progress ---------- */
     .app-header { width: min(100%, 820px); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
-    .brand { font: 400 1.7rem/1 var(--font-brand); color: var(--accent-dark); letter-spacing: .02em; }
-    .app-title { color: var(--muted); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    .brand { font: 400 1.7rem/1 var(--font-brand); color: var(--brand-ink); letter-spacing: .02em; }
+    .app-title { color: var(--head-muted); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
     .stepper { width: min(100%, 820px); margin: -6px 0 0; padding: 0 4px; }
     .stepper ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-    .stepper li { counter-increment: step; display: grid; gap: 6px; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-    .stepper li::before { content: ""; height: 4px; border-radius: 4px; background: var(--line-strong); opacity: .55; transition: background .2s ease, opacity .2s ease; }
-    .stepper li.is-done::before { background: var(--accent); opacity: .55; }
-    .stepper li.is-current { color: var(--accent-dark); }
-    .stepper li.is-current::before { background: var(--accent); opacity: 1; }
+    .stepper li { counter-increment: step; display: grid; gap: 6px; color: var(--head-muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .stepper li::before { content: ""; height: 4px; border-radius: 4px; background: var(--step-off); opacity: .55; transition: background .2s ease, opacity .2s ease; }
+    .stepper li.is-done::before { background: var(--step-on); opacity: .55; }
+    .stepper li.is-current { color: var(--brand-ink); }
+    .stepper li.is-current::before { background: var(--step-on); opacity: 1; }
     .stepper li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* ---------- Main card ---------- */
@@ -65,9 +71,9 @@
     .app-header:has(~ main #perks-screen:not([hidden])), .stepper:has(~ main #perks-screen:not([hidden])) { width: min(100%, 1040px); }
     main > section { position: relative; }
 
-    h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); line-height: 1.25; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 700; }
-    h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; }
+    main h1, main h2, main h3 { font-family: var(--font-serif); color: var(--ink); line-height: 1.25; }
+    main h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 700; }
+    main h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; }
     .intro { margin: 0 0 20px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
     #account-panel .intro, .saved-library .intro { margin-bottom: 12px; font-size: .88rem; }
 
@@ -76,7 +82,7 @@
     label, legend { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: 600; }
     input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea {
       width: 100%; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 10px;
-      background: #fff; color: inherit; font: inherit; transition: border-color .15s ease, box-shadow .15s ease;
+      background: var(--card); color: inherit; font: inherit; transition: border-color .15s ease, box-shadow .15s ease;
     }
     textarea { min-height: 84px; resize: vertical; }
     input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):hover, select:hover, textarea:hover { border-color: #b9ab92; }
@@ -91,7 +97,7 @@
     .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
     .choice { margin: 0; font-weight: 500; }
     .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .choice span { display: block; padding: 11px 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; text-align: center; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+    .choice span { display: block; padding: 11px 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); text-align: center; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
     .choice:hover span { border-color: var(--accent); }
     .choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; box-shadow: inset 0 0 0 1px var(--accent); }
     .choice input:focus-visible + span { box-shadow: 0 0 0 3px #b7894c55; }
@@ -102,7 +108,7 @@
     /* ---------- Buttons ---------- */
     button {
       appearance: none; padding: 12px 18px; border: 1px solid transparent; border-radius: 10px;
-      background: var(--accent); color: #fff; font: 700 .95rem/1.2 var(--font-body); cursor: pointer;
+      background: var(--accent); color: var(--on-accent); font: 700 .95rem/1.2 var(--font-body); cursor: pointer;
       transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .05s ease;
     }
     button:hover:not(:disabled) { background: var(--accent-dark); }
@@ -110,19 +116,19 @@
     button:focus-visible { outline: 0; box-shadow: 0 0 0 3px #b7894c66; }
     button:disabled { opacity: .45; cursor: not-allowed; }
     main > section > button:not(.back-button):not([hidden]), #stats-form > button, #skills-form > button, #character-form > button { width: 100%; }
-    #print-button { margin-top: 10px; background: #fff; color: var(--accent-dark); border-color: var(--accent); }
+    #print-button { margin-top: 10px; background: var(--card); color: var(--accent-dark); border-color: var(--accent); }
     #print-button:hover:not(:disabled) { background: var(--accent-soft); }
     #save-character-button { margin-top: 6px; }
 
     .back-button {
       display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 0 14px; padding: 0;
-      border-color: var(--line-strong); background: #fff; color: var(--accent-dark); font-size: 1.15rem; line-height: 1;
+      border-color: var(--line-strong); background: var(--card); color: var(--accent-dark); font-size: 1.15rem; line-height: 1;
     }
     .back-button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
 
     /* secondary / small buttons */
     #import-character-button, .saved-actions button, #custom-period-button, #apply-custom-period, .tree-choice-button {
-      border-color: var(--line-strong); background: #fff; color: var(--accent-dark);
+      border-color: var(--line-strong); background: var(--card); color: var(--accent-dark);
     }
     #import-character-button:hover:not(:disabled), .saved-actions button:hover:not(:disabled), #custom-period-button:hover:not(:disabled), #apply-custom-period:hover:not(:disabled), .tree-choice-button:hover:not(:disabled) {
       background: var(--accent-soft); border-color: var(--accent);
@@ -153,7 +159,7 @@
     #skill-groups { display: grid; gap: 4px; }
     .allocation-total {
       position: sticky; bottom: 12px; z-index: 5; margin: 0; padding: 12px 16px;
-      border: 1px solid #e3cfae; border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark);
+      border: 1px solid var(--accent-edge); border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark);
       font-weight: 700; box-shadow: 0 6px 18px #412e1520;
     }
     #stats-screen #difficulty-message { padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark); }
@@ -163,7 +169,7 @@
     .inventory-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
     .inventory-card h2 { margin: 0 0 4px; font-size: 1rem; }
     .inventory-source { margin: 0 0 8px; color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .inventory-description { margin: 0; color: #4d463b; font-size: .92rem; line-height: 1.5; }
+    .inventory-description { margin: 0; color: var(--body-ink); font-size: .92rem; line-height: 1.5; }
     .inventory-select { margin-top: 10px; }
     .inventory-weapon-stats { margin: 8px 0 0; font-size: .88rem; font-weight: 700; }
     .inventory-empty { grid-column: 1 / -1; padding: 18px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); text-align: center; }
@@ -190,12 +196,12 @@
     .custom-period-editor { display: flex; gap: 8px; margin-top: 6px; }
     .custom-period-editor input { flex: 1 1 auto; }
     .custom-period-editor button { flex: 0 0 auto; padding: 9px 14px; }
-    .perk-status { position: sticky; top: 10px; z-index: 6; margin: 0 0 16px; padding: 11px 14px; border: 1px solid #e3cfae; border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark); font-size: .9rem; font-weight: 700; text-align: center; box-shadow: 0 6px 16px #412e1514; }
+    .perk-status { position: sticky; top: 10px; z-index: 6; margin: 0 0 16px; padding: 11px 14px; border: 1px solid var(--accent-edge); border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark); font-size: .9rem; font-weight: 700; text-align: center; box-shadow: 0 6px 16px #412e1514; }
     .cryptex-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
     .tree-choice-button { flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; font: 700 .82rem var(--font-serif); }
-    .tree-choice-button[aria-pressed="true"] { border-color: var(--accent-dark); background: var(--accent); color: #fff; }
+    .tree-choice-button[aria-pressed="true"] { border-color: var(--accent-dark); background: var(--accent); color: var(--on-accent); }
     .tree-choice-button[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent-dark); }
-    .tree-choice-button:disabled { background: var(--panel); color: #9a8f7c; border-style: dashed; }
+    .tree-choice-button:disabled { background: var(--panel); color: var(--muted); border-style: dashed; }
     .cryptex-reveal { animation: tree-reveal .3s ease-out both; }
     @keyframes tree-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -220,29 +226,29 @@
     .perk-node {
       appearance: none; position: relative; z-index: 2; display: grid; gap: 6px; align-content: start; justify-items: stretch;
       width: 100%; min-width: 0; padding: 12px 14px 12px 16px; border: 1px solid var(--line-strong); border-left: 4px solid var(--line-strong);
-      border-radius: 12px; background: #fff; color: var(--ink); text-align: left; font: inherit; font-weight: 400;
+      border-radius: 12px; background: var(--card); color: var(--ink); text-align: left; font: inherit; font-weight: 400;
       box-shadow: 0 1px 2px #2b241a10; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease, opacity .15s ease;
     }
-    .perk-node:hover:not(:disabled) { background: #fff; }
+    .perk-node:hover:not(:disabled) { background: var(--card); }
     .perk-name { display: block; padding-right: 64px; font: 700 .92rem/1.3 var(--font-serif); color: var(--ink); overflow-wrap: anywhere; }
-    .perk-description { display: block; color: #51493d; font-size: .83rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .perk-description { display: block; color: var(--body-ink); font-size: .83rem; line-height: 1.5; overflow-wrap: anywhere; }
     .perk-cost { display: block; margin-top: 2px; color: var(--accent); font-size: .74rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
     .perk-node::after {
       content: "Locked"; position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 999px;
-      background: #efe9dd; color: #7d7360; font: 700 .62rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
+      background: var(--chip-bg); color: var(--chip-ink); font: 700 .62rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
     }
     /* locked */
-    .perk-node[aria-disabled="true"] { opacity: .82; cursor: not-allowed; background: #fbf9f4; }
+    .perk-node[aria-disabled="true"] { opacity: .82; cursor: not-allowed; background: var(--card-locked); }
     /* ready to take */
     .perk-node[aria-disabled="false"] { opacity: 1; border-color: #d3b77f; border-left-color: var(--gold); }
-    .perk-node[aria-disabled="false"]::after { content: "Ready"; background: #f8ebc9; color: #7c5a14; }
+    .perk-node[aria-disabled="false"]::after { content: "Ready"; background: var(--ready-bg); color: var(--ready-ink); }
     .perk-node[aria-disabled="false"]:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 18px #754c2422; }
     /* on the route to something you want */
     .perk-node.needs-prerequisite { opacity: 1; border-left-color: var(--gold); }
-    .perk-node.needs-prerequisite::after { content: "Path"; background: #f8ebc9; color: #7c5a14; }
+    .perk-node.needs-prerequisite::after { content: "Path"; background: var(--ready-bg); color: var(--ready-ink); }
     /* selected */
     .perk-node[aria-pressed="true"], .perk-node.is-pinned { opacity: 1; border-color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); box-shadow: 0 6px 16px #754c2426; }
-    .perk-node[aria-pressed="true"]::after, .perk-node.is-pinned::after { content: "Selected"; background: var(--accent); color: #fff; }
+    .perk-node[aria-pressed="true"]::after, .perk-node.is-pinned::after { content: "Selected"; background: var(--accent); color: var(--on-accent); }
     .perk-node[aria-pressed="true"] .perk-name { color: var(--accent-dark); }
     .perk-node:focus-visible { outline: 0; box-shadow: 0 0 0 3px #b7894c77; }
     .perk-node[aria-disabled="true"]:hover { transform: none; }
@@ -268,13 +274,13 @@
     .inventory-heading { margin: 28px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--accent-dark); font-size: 1.05rem; }
     #inventory-screen > .perk-status + section .inventory-heading { border-top: 0; padding-top: 0; margin-top: 18px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-    .chip { padding: 3px 9px; border-radius: 999px; background: #efe9dd; color: #5d513f; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+    .chip { padding: 3px 9px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-ink); font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
     .equipment-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-    .equipment-tab { flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; border-color: var(--line-strong); background: #fff; color: var(--accent-dark); font: 700 .82rem var(--font-serif); }
+    .equipment-tab { flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; border-color: var(--line-strong); background: var(--card); color: var(--accent-dark); font: 700 .82rem var(--font-serif); }
     .equipment-tab:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
-    .equipment-tab[aria-pressed="true"], .equipment-tab[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--accent-dark); background: var(--accent); color: #fff; }
+    .equipment-tab[aria-pressed="true"], .equipment-tab[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--accent-dark); background: var(--accent); color: var(--on-accent); }
     .equipment-shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
-    .shop-card, .owned-card { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .shop-card, .owned-card { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
     .shop-card h3, .owned-card h3 { margin: 0; font-size: .98rem; }
     .shop-card .inventory-description, .owned-card .inventory-description { font-size: .86rem; }
     .inventory-weapon-stats { color: var(--accent-dark); }
@@ -289,12 +295,12 @@
     .owned-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
     .owned-controls label { display: grid; gap: 4px; margin: 0; font-size: .8rem; color: var(--muted); }
     .owned-controls select { padding: 9px 10px; }
-    .trait-note { margin: 0; color: #51493d; font-size: .82rem; line-height: 1.45; }
+    .trait-note { margin: 0; color: var(--body-ink); font-size: .82rem; line-height: 1.45; }
     .owned-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
     .owned-actions button { padding: 8px 14px; font-size: .85rem; }
-    button.secondary { border-color: var(--line-strong); background: #fff; color: var(--accent-dark); }
+    button.secondary { border-color: var(--line-strong); background: var(--card); color: var(--accent-dark); }
     button.secondary:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-    button.danger { margin-left: auto; border-color: #e4c3bf; background: #fff; color: var(--danger); }
+    button.danger { margin-left: auto; border-color: #e4c3bf; background: var(--card); color: var(--danger); }
     button.danger:hover:not(:disabled) { border-color: var(--danger); background: #fbeceb; }
     .qty-stepper { display: inline-flex; align-items: center; gap: 10px; }
     .qty-stepper button { width: 38px; height: 38px; padding: 0; font-size: 1.1rem; }
@@ -304,10 +310,10 @@
     .equipment-reference h3 { margin: 18px 0 6px; font-size: .92rem; }
     .reference-list { display: grid; gap: 2px 14px; grid-template-columns: max-content 1fr; margin: 0; font-size: .85rem; }
     .reference-list dt { font-weight: 700; }
-    .reference-list dd { margin: 0 0 6px; color: #51493d; }
+    .reference-list dd { margin: 0 0 6px; color: var(--body-ink); }
 
     /* ---------- Perk requirement labels (small screens) ---------- */
-    .perk-requires { display: none; color: var(--muted); font-size: .72rem; font-style: italic; }
+    .perk-requires { display: none !important; color: var(--muted); font-size: .72rem; font-style: italic; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 720px) {
@@ -316,12 +322,9 @@
       .app-title { display: none; }
       .stepper li span { display: none; }
       main { padding: 20px 16px; border-radius: 16px; }
-      .perk-trifork { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .inventory-list { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .perk-fork, .perk-subfork, .perk-trifork { grid-template-columns: 1fr; gap: 24px; }
-      .perk-level > .perk-node { width: 100%; }
       .stat-row, .skill-row { grid-template-columns: minmax(0, 1fr) 96px; }
       .final-skill-header, .final-skill-row { grid-template-columns: minmax(80px, 1.2fr) repeat(3, minmax(0, .7fr)); gap: 4px; font-size: .78rem; }
       .time-period-controls { gap: 8px; }
@@ -342,15 +345,8 @@
       .reference-list dd { margin-bottom: 10px; }
     }
     @media (max-width: 560px) {
-      /* Perk trees become a simple top-to-bottom list: each card says what it requires, so the branch lines are not needed. */
-      .perk-tree { gap: 14px; margin-bottom: 18px; }
-      .perk-tree > .perk-branch-art { display: none; }
-      .perk-requires { display: block; }
-      .perk-level, .perk-fork, .perk-trifork, .perk-subfork { gap: 14px; }
-      .perk-lane { gap: 14px; }
-      .perk-fork > .perk-lane { padding-left: 12px; border-left: 2px dashed var(--line-strong); }
-      #throw-perk-tree .perk-fork > .perk-lane:first-child, #firearm-perk-tree .perk-fork > .perk-lane:first-child, #archer-perk-tree .perk-fork > .perk-lane:first-child,
-      #throw-perk-tree .perk-fork > .perk-lane:last-child, #firearm-perk-tree .perk-fork > .perk-lane:last-child, #archer-perk-tree .perk-fork > .perk-lane:last-child { order: 0; }
+      .perk-tree { margin-bottom: 8px; }
+      .perk-requires { display: none !important; }
       .perk-node { padding: 12px 12px 12px 14px; }
       .perk-name { padding-right: 70px; }
       .perk-description { font-size: .9rem; }
@@ -363,22 +359,31 @@
        PRINT: one continuous page border, repeated on every printed page.
        Section padding (cloned across page breaks) keeps text clear of the artwork.
        ===================================================================== */
-    @media print {
-      @page { size: letter portrait; margin: 0; }
-      html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; display: block !important; }
-      .app-header, .stepper, main { display: none !important; }
-      #print-sheet { display: block !important; position: relative; margin: 0; padding: 0; font: 9pt/1.35 "Libre Baskerville", "Times New Roman", serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      /* Fixed elements repeat on every printed page, so the border appears on page 1, 2, 3... however long the sheet runs. */
-      #print-sheet::before { content: ""; position: fixed; inset: 0; width: 8.5in; height: 11in; background: url("./assets/print-new-outline.png") center / 100% 100% no-repeat; z-index: 0; pointer-events: none; }
-      /* Page margins live in the section padding; "clone" repeats that padding on every page the section spills onto. */
-      #print-sheet > section { position: relative; z-index: 1; margin: 0; padding: .85in; background: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-      .print-page-one, .print-page-two { break-after: page; page-break-after: always; }
-      .print-page-two:last-child { break-after: auto; page-break-after: auto; }
-      .print-head { display: flex; justify-content: flex-end; align-items: flex-start; margin-bottom: 12px; text-align: right; }
+
+    /* =====================================================================
+       PRINT SHEET. Every printed page is its own fixed-size box that carries its own copy of the
+       border art, so the border cannot go missing on page 2, 3, ... or in Safari (which does not
+       repeat position:fixed elements). The pages are built in JS (see paginateSheet).
+       ===================================================================== */
+    #print-sheet { position: fixed; left: -12000px; top: 0; width: 8.5in; visibility: hidden; pointer-events: none; }
+    .sheet-root { font: 9pt/1.35 "Libre Baskerville", "Times New Roman", serif; color: #111; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet-root h1, .sheet-root h2, .sheet-root h3 { color: #111; }
+    .sheet-page { position: relative; width: 8.5in; height: 10.97in; overflow: hidden; background: #fff; break-after: page; page-break-after: always; }
+    .sheet-page:last-child { break-after: auto; page-break-after: auto; }
+    .sheet-border { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    .sheet-inner { position: absolute; top: .85in; left: .85in; right: .85in; bottom: .85in; overflow: hidden; }
+    .print-glossary { border: 1px solid #333; padding: 6px; margin: 10px 0; }
+    .print-glossary h2 { margin: 0 0 4px; border: 0 !important; }
+    .print-glossary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; margin: 0; font-size: 6.4pt; line-height: 1.25; }
+    .print-glossary dl div { break-inside: avoid; }
+    .print-glossary dt { display: inline; font-weight: 700; }
+    .print-glossary dd { display: inline; margin: 0; }
+    .print-glossary dt::after { content: " \2013 "; font-weight: 400; }
+    .print-head { display: flex; justify-content: flex-end; align-items: flex-start; margin-bottom: 12px; text-align: right; }
       .print-head h1 { margin: 2px 0 4px; font: 700 18pt "Libre Baskerville", "Times New Roman", serif; }
       .print-brand { display: block; font: 10pt "Trade Winds", cursive; }
       .print-meta { margin: 0; }
-      #print-sheet h2 { font: 700 11pt "Libre Baskerville", "Times New Roman", serif; border-bottom: 1px solid #777; padding-bottom: 3px; margin: 10px 0 5px; }
+      .sheet-root h2 { font: 700 11pt "Libre Baskerville", "Times New Roman", serif; border-bottom: 1px solid #777; padding-bottom: 3px; margin: 10px 0 5px; }
       .print-first-page-skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; align-items: start; margin-top: 8px; break-inside: avoid; }
       .print-first-page-skills-grid section { break-inside: avoid; min-width: 0; }
       .print-skill-header, .print-skill-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .5fr) minmax(0, .8fr) minmax(0, .9fr); gap: 4px; font-size: 6.3pt; line-height: 1.15; }
@@ -440,16 +445,212 @@
       .print-perk-description { display: inline; max-height: none; overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip; }
       .print-stress-tracker { display: block !important; visibility: visible !important; break-inside: avoid; page-break-inside: avoid;
     }
-    #print-sheet .print-perks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    #print-sheet .print-perk-section { min-width: 0; break-inside: avoid; page-break-inside: avoid; }
-    #print-sheet .print-perk-section h2 { break-after: avoid; page-break-after: avoid; }
+    .sheet-root .print-perks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .sheet-root .print-perk-section { min-width: 0; break-inside: avoid; page-break-inside: avoid; }
+    .sheet-root .print-perk-section h2 { break-after: avoid; page-break-after: avoid; }
+  
+    @media print {
+      @page { size: letter portrait; margin: 0; }
+      html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; background-image: none !important; display: block !important; }
+      .app-header, .stepper, .dateline, main, #print-preview { display: none !important; }
+      #print-sheet { position: static; left: auto; width: auto; visibility: visible; display: block; }
+    }
+
+    /* ---------- Period picker (first screen) ---------- */
+    .period-picker { margin: 0 0 22px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .period-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+    .period-btn { transition: none; padding: 12px 10px; border: 1px solid var(--line-strong); background: var(--card); color: var(--accent-dark); font: 700 .86rem/1.2 var(--font-serif); text-align: center; }
+    .period-btn:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+    .period-btn[aria-pressed="true"], .period-btn[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); border-color: var(--accent-dark); color: var(--on-accent); }
+    .period-picker .time-period-current { margin: 12px 0 0; }
+    .period-picker .custom-period-editor { margin-top: 10px; }
+    #skills-form .reserve-row input { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+    .dateline { display: none; }
+    .tree-hint { display: none; margin: 0 0 12px; color: var(--muted); font-size: .8rem; }
+    .print-note { margin: 8px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+    #print-safari-button { margin-top: 10px; background: var(--card); color: var(--accent-dark); border-color: var(--line-strong); }
+    #print-safari-button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+
+    /* ---------- Perk trees on phones: the real tree, scrolled sideways ---------- */
+    @media (max-width: 720px) {
+      .tree-hint { display: block; }
+      .tree-scroll { overflow-x: auto; overflow-y: hidden; margin-inline: -6px; padding: 14px 6px 12px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: thin; }
+      .tree-scroll > .perk-tree { min-width: 560px; margin-bottom: 0; }
+      #firearm-perk-tree { min-width: 800px; }
+      #bludgeon-perk-tree, #sword-perk-tree, #doctor-perk-tree { min-width: 660px; }
+      .perk-tree .perk-name { font-size: .8rem; padding-right: 58px; }
+      .perk-tree .perk-description { font-size: .72rem; line-height: 1.4; }
+      .perk-tree .perk-node { padding: 10px 10px 10px 12px; }
+      .perk-tree .perk-node::after { top: 8px; right: 8px; font-size: .56rem; padding: 3px 6px; }
+    }
+
+    /* ---------- Safari / phone print preview ---------- */
+    #print-preview { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: #3a3a3f; }
+    #print-preview[hidden] { display: none !important; }
+    .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 12px 10px; background: #fff; border-bottom: 1px solid #c9c9c9; color: #222; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .pv-bar p { flex: 1 1 240px; margin: 0; font-size: .78rem; line-height: 1.4; color: #333; }
+    .pv-bar button { flex: 0 0 auto; padding: 11px 16px; background: #754c24; color: #fff; border-color: #583719; }
+    .pv-bar button.pv-close { background: #fff; color: #583719; border-color: #cfc3ae; }
+    .pv-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px 12px max(24px, env(safe-area-inset-bottom)); }
+    .pv-wrap { position: relative; margin: 0 auto; }
+    .pv-wrap .sheet-root { position: absolute; left: 0; top: 0; visibility: visible; transform-origin: top left; }
+    .pv-wrap .sheet-page { margin-bottom: .16in; box-shadow: 0 2px 14px #000a; }
+
+    /* =====================================================================
+       PERIOD THEMES (set on <html data-theme>). Modern, Sci-fi and Custom keep the base look.
+       ===================================================================== */
+    html[data-theme] body { background-color: var(--bg); background-image: var(--bg-image); background-size: var(--bg-size, auto); }
+    html[data-theme] main { position: relative; }
+
+    /* ----- Fantasy: arcane parchment under a night sky ----- */
+    html[data-theme="fantasy"] {
+      --ink: #2a1d36; --muted: #6a5a80; --accent: #6a3fa0; --accent-dark: #46286f; --accent-soft: #f0e8fb; --gold: #c49a3c;
+      --bg: #110b22; --paper: #f4ecd6; --panel: #ece1c4; --line: #d8c690; --line-strong: #b99f5e;
+      --card: #fbf6e8; --card-locked: #ece0c2; --chip-bg: #e4d4a8; --chip-ink: #574320; --ready-bg: #f5df9a; --ready-ink: #6a4703; --accent-edge: #d3b565; --body-ink: #3b2d49;
+      --brand-ink: #f1d58b; --head-muted: #a999cc; --step-off: #4b3b7a; --step-on: #f1d58b;
+      --bg-image: radial-gradient(60% 50% at 15% 0%, #43297a99, transparent), radial-gradient(50% 45% at 90% 100%, #1b5a6299, transparent), radial-gradient(circle at 20px 30px, #fff 0 .8px, transparent 1.3px), radial-gradient(circle at 90px 110px, #f1d58b 0 1px, transparent 1.5px), radial-gradient(circle at 140px 50px, #ffffffaa 0 .7px, transparent 1.2px);
+      --bg-size: auto, auto, 170px 170px, 230px 230px, 110px 110px;
+    }
+    html[data-theme="fantasy"] .brand { text-shadow: 0 0 18px #f1d58b66; }
+    html[data-theme="fantasy"] main { background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27220%27%20height=%27220%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.85%27%20numOctaves=%273%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.36%20%200%200%200%200%20.26%20%200%200%200%200%20.12%20%200%200%200%20.5%200%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23g)%27/%3E%3C/svg%3E"); border: 1px solid #c49a3c; box-shadow: 0 0 0 4px #1a1030, 0 0 0 5px #c49a3c, 0 0 46px #6a3fa066, 0 24px 60px #000a; }
+    html[data-theme="fantasy"] main::before { content: ""; position: absolute; inset: 8px; border: 1px solid #c49a3c77; border-radius: 12px; pointer-events: none; }
+    html[data-theme="fantasy"] main h1::after { content: ""; display: block; height: 9px; margin-top: 8px; background: linear-gradient(90deg, transparent, #c49a3c, transparent) center / 100% 1px no-repeat; }
+    html[data-theme="fantasy"] .perk-node[aria-pressed="true"], html[data-theme="fantasy"] .perk-node.is-pinned { box-shadow: 0 0 0 1px #c49a3c, 0 0 20px #c49a3c66; }
+    html[data-theme="fantasy"] .map-route.is-selected { stroke: #8a5bd0; filter: drop-shadow(0 0 3px #c49a3c); }
+
+    /* ----- Greco-Roman: carved marble, Cinzel lettering, veins joining the perks ----- */
+    html[data-theme="greco-roman"] {
+      --ink: #353941; --muted: #5d6370; --accent: #2c5173; --accent-dark: #1d3a55; --accent-soft: #e4eaef; --gold: #a98532;
+      --bg: #d6d8db; --paper: #f1efeb; --panel: #e7e4de; --line: #c0bcb3; --line-strong: #9f9a8f;
+      --card: #f4f2ee; --card-locked: #e1ded7; --chip-bg: #d6d2c9; --chip-ink: #4b4f57; --ready-bg: #ebdfb8; --ready-ink: #6d5410; --accent-edge: #c9b57a; --body-ink: #3d4048; --on-accent: #f7f5f0;
+      --brand-ink: #26394d; --head-muted: #565c69; --step-off: #9a9fa8; --step-on: #2c5173;
+      --font-body: "Cinzel", "Trajan Pro", "Times New Roman", serif; --font-serif: "Cinzel", "Trajan Pro", "Times New Roman", serif; --font-brand: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+      --radius: 3px;
+      --bg-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27760%27%20height=%27760%27%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20fill=%27%23dcdee0%27/%3E%3Cfilter%20id=%27m%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.0045%20.0095%27%20numOctaves=%276%27%20seed=%2711%27%20result=%27n%27/%3E%3CfeColorMatrix%20in=%27n%27%20type=%27matrix%27%20values=%270%200%200%200%200.36%20%200%200%200%200%200.4%20%200%200%200%200%200.48%20%201%200%200%200%200%27/%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type=%27table%27%20tableValues=%270%200%200%200%200%200%200.62%200%200%200%200%200%200%27/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23m)%27/%3E%3Cfilter%20id=%27k%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.012%20.02%27%20numOctaves=%275%27%20seed=%2720%27%20result=%27n%27/%3E%3CfeColorMatrix%20in=%27n%27%20type=%27matrix%27%20values=%270%200%200%200%20.62%20%200%200%200%200%20.64%20%200%200%200%200%20.68%20%201%200%200%200%200%27/%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type=%27table%27%20tableValues=%270%200%200%200%200%200%200%200.31%200%200%200%200%200%27/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23k)%27/%3E%3C/svg%3E"); --bg-size: 760px 760px;
+    }
+    html[data-theme="greco-roman"] body, html[data-theme="greco-roman"] button, html[data-theme="greco-roman"] input, html[data-theme="greco-roman"] select, html[data-theme="greco-roman"] textarea { font-family: "Cinzel", "Trajan Pro", "Times New Roman", serif; }
+    html[data-theme="greco-roman"] .brand { font-weight: 700; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 0 #fffc, 0 -1px 0 #0003; }
+    html[data-theme="greco-roman"] main { border: 1px solid #a8a398; border-radius: 3px; background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27760%27%20height=%27760%27%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20fill=%27%23f4f2ee%27/%3E%3Cfilter%20id=%27m%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.0045%20.0095%27%20numOctaves=%276%27%20seed=%274%27%20result=%27n%27/%3E%3CfeColorMatrix%20in=%27n%27%20type=%27matrix%27%20values=%270%200%200%200%200.5%20%200%200%200%200%200.53%20%200%200%200%200%200.6%20%201%200%200%200%200%27/%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type=%27table%27%20tableValues=%270%200%200%200%200%200%200.38%200%200%200%200%200%200%27/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23m)%27/%3E%3Cfilter%20id=%27k%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.012%20.02%27%20numOctaves=%275%27%20seed=%2713%27%20result=%27n%27/%3E%3CfeColorMatrix%20in=%27n%27%20type=%27matrix%27%20values=%270%200%200%200%20.62%20%200%200%200%200%20.64%20%200%200%200%200%20.68%20%201%200%200%200%200%27/%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type=%27table%27%20tableValues=%270%200%200%200%200%200%200%200.19%200%200%200%200%200%27/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23k)%27/%3E%3C/svg%3E"); background-size: 820px 820px; box-shadow: inset 0 0 0 7px #f6f4f0, inset 0 0 0 8px #b3aea2, 0 22px 44px #0004; }
+    html[data-theme="greco-roman"] main h1, html[data-theme="greco-roman"] main h2, html[data-theme="greco-roman"] main h3, html[data-theme="greco-roman"] label, html[data-theme="greco-roman"] legend, html[data-theme="greco-roman"] .perk-name, html[data-theme="greco-roman"] .perk-cost, html[data-theme="greco-roman"] .intro { text-shadow: 0 1px 0 #fffe, 0 -1px 0 #00000026; letter-spacing: .05em; }
+    html[data-theme="greco-roman"] main h1 { text-transform: uppercase; letter-spacing: .12em; }
+    html[data-theme="greco-roman"] main h1::after { content: ""; display: block; height: 8px; margin-top: 10px; border-top: 1px solid #9f9a8f; border-bottom: 1px solid #fff; }
+    html[data-theme="greco-roman"] input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), html[data-theme="greco-roman"] select, html[data-theme="greco-roman"] textarea { border-color: #a39e93; box-shadow: inset 2px 2px 5px #0002, 0 1px 0 #fff; }
+    html[data-theme="greco-roman"] fieldset, html[data-theme="greco-roman"] .period-picker, html[data-theme="greco-roman"] #account-panel, html[data-theme="greco-roman"] .saved-card, html[data-theme="greco-roman"] .shop-card, html[data-theme="greco-roman"] .owned-card, html[data-theme="greco-roman"] .inventory-card { border-color: #aaa59a; box-shadow: inset 2px 2px 6px #00000020, inset -1px -1px 3px #ffffffcc; }
+    html[data-theme="greco-roman"] .perk-node { border: 1px solid #a7a296; border-left-width: 1px; border-radius: 3px; background: linear-gradient(160deg, #e3dfd7, #f8f6f2); box-shadow: inset 2px 3px 7px #00000028, inset -2px -2px 4px #ffffffd0, 0 1px 0 #fff; }
+    html[data-theme="greco-roman"] .perk-node .perk-name { color: #3a3e46; }
+    html[data-theme="greco-roman"] .perk-node[aria-disabled="false"] { border-color: #b59a55; }
+    html[data-theme="greco-roman"] .perk-node[aria-disabled="false"]:hover { box-shadow: inset 2px 3px 7px #00000028, inset -2px -2px 4px #ffffffd0, 0 8px 16px #0002; }
+    html[data-theme="greco-roman"] .perk-node[aria-pressed="true"], html[data-theme="greco-roman"] .perk-node.is-pinned { border-color: #2c5173; background: linear-gradient(160deg, #d6e0e9, #eef3f7); box-shadow: inset 3px 4px 9px #0000003d, inset -2px -2px 4px #ffffffcc; }
+    html[data-theme="greco-roman"] .perk-node[aria-pressed="true"] .perk-name { color: #1d3a55; }
+    html[data-theme="greco-roman"] .perk-branch-art { filter: drop-shadow(0 1px 0 #fffd); }
+    html[data-theme="greco-roman"] .map-route { stroke: #8f959e; stroke-width: 3.4; stroke-dasharray: none; filter: url(#vein-wobble); }
+    html[data-theme="greco-roman"] .map-route.is-available { stroke: #b59a55; stroke-width: 3; }
+    html[data-theme="greco-roman"] .map-route.is-selected { stroke: #2c5173; stroke-width: 4; }
+    html[data-theme="greco-roman"] button { letter-spacing: .06em; }
+
+    /* ----- Medieval: illuminated manuscript on oak ----- */
+    html[data-theme="medieval"] {
+      --ink: #2a1a10; --muted: #6b5238; --accent: #8b1d1d; --accent-dark: #5a0f0f; --accent-soft: #f3e3c5; --gold: #b98a2b;
+      --bg: #26190f; --paper: #efe0bb; --panel: #e7d4a8; --line: #cdb381; --line-strong: #a98a52;
+      --card: #f6ead0; --card-locked: #e4d2a6; --chip-bg: #dcc58f; --chip-ink: #4a3418; --ready-bg: #f1d98a; --ready-ink: #5e3f05; --accent-edge: #c9a85a; --body-ink: #3b2814; --on-accent: #fbf1d6;
+      --brand-ink: #e8c874; --head-muted: #cdae7c; --step-off: #5c432a; --step-on: #e8c874;
+      --font-body: "IM Fell English", Georgia, "Times New Roman", serif; --font-serif: "MedievalSharp", "IM Fell English", Georgia, serif; --font-brand: "MedievalSharp", "IM Fell English", Georgia, serif;
+      --radius: 6px;
+      --bg-image: repeating-linear-gradient(90deg, #ffffff08 0 2px, transparent 2px 11px), repeating-linear-gradient(90deg, #00000022 0 1px, transparent 1px 41px), linear-gradient(#3b2817, #1e140b);
+    }
+    html[data-theme="medieval"] body { font-size: 1.05rem; }
+    html[data-theme="medieval"] button, html[data-theme="medieval"] input, html[data-theme="medieval"] select, html[data-theme="medieval"] textarea { font-family: "IM Fell English", Georgia, serif; }
+    html[data-theme="medieval"] main { background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27220%27%20height=%27220%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.85%27%20numOctaves=%273%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.36%20%200%200%200%200%20.26%20%200%200%200%200%20.12%20%200%200%200%20.5%200%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23g)%27/%3E%3C/svg%3E"); border: 4px double #8b1d1d; border-radius: 6px; box-shadow: 0 0 0 3px #b98a2b, 0 0 0 6px #26190f, 0 26px 60px #000b; }
+    html[data-theme="medieval"] main::before { content: ""; position: absolute; inset: 7px; border: 1px solid #b98a2b88; pointer-events: none; }
+    html[data-theme="medieval"] main h1::first-letter { color: #8b1d1d; font-size: 1.45em; }
+    html[data-theme="medieval"] main h1::after { content: ""; display: block; height: 7px; margin-top: 8px; border-top: 1px solid #23407a; border-bottom: 1px solid #b98a2b; }
+    html[data-theme="medieval"] .perk-node { border-radius: 4px; border-left: 5px solid #8b1d1d; }
+    html[data-theme="medieval"] .perk-node .perk-name { color: #8b1d1d; }
+    html[data-theme="medieval"] .perk-cost { color: #23407a; }
+    html[data-theme="medieval"] .perk-node[aria-pressed="true"], html[data-theme="medieval"] .perk-node.is-pinned { background: linear-gradient(135deg, #f6e19a, #dcb552); border-color: #8f6a15; border-left-color: #8b1d1d; box-shadow: 0 4px 14px #5e3f0555; }
+    html[data-theme="medieval"] .map-route { stroke: #a98a52; stroke-width: 3; }
+    html[data-theme="medieval"] .map-route.is-available { stroke: #23407a; }
+    html[data-theme="medieval"] .map-route.is-selected { stroke: #8b1d1d; stroke-width: 3.6; }
+
+    /* ----- Age of Exploration: star chart, perk trees as constellations ----- */
+    html[data-theme="age-of-exploration"] {
+      color-scheme: dark;
+      --ink: #efe5c6; --muted: #b4ab8e; --accent: #d8b866; --accent-dark: #f0d98f; --accent-soft: #1d3768; --gold: #f0d98f; --danger: #ff9a90;
+      --bg: #06102a; --paper: #0d1f42; --panel: #112a55; --line: #2c4678; --line-strong: #4a6aa3;
+      --card: #0a1936; --card-locked: #091530; --chip-bg: #1c3466; --chip-ink: #d8c98f; --ready-bg: #4b3f12; --ready-ink: #f4de8a; --accent-edge: #8a7430; --body-ink: #d6ccae; --on-accent: #0a1530;
+      --brand-ink: #f0d98f; --head-muted: #a6b4d8; --step-off: #2c4678; --step-on: #f0d98f;
+      --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif; --font-serif: "IM Fell English SC", "Cormorant Garamond", Georgia, serif; --font-brand: "IM Fell English SC", "Cormorant Garamond", Georgia, serif;
+      --radius: 3px;
+      --bg-image: radial-gradient(circle at 12px 18px, #fff 0 .9px, transparent 1.4px), radial-gradient(circle at 70px 90px, #f0d98f 0 1px, transparent 1.6px), radial-gradient(circle at 120px 40px, #ffffffaa 0 .7px, transparent 1.2px), radial-gradient(70% 55% at 80% 0%, #17306399, transparent), linear-gradient(#050d22, #0a1a3a);
+      --bg-size: 150px 150px, 210px 210px, 97px 97px, auto, auto;
+    }
+    html[data-theme="age-of-exploration"] body { font-size: 1.05rem; }
+    html[data-theme="age-of-exploration"] button, html[data-theme="age-of-exploration"] input, html[data-theme="age-of-exploration"] select, html[data-theme="age-of-exploration"] textarea { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1rem; }
+    html[data-theme="age-of-exploration"] main { border: 1px solid #d8b86666; border-radius: 4px; background: radial-gradient(circle at 93% 6%, transparent 0 40px, #d8b86650 41px 42px, transparent 43px 70px, #d8b86638 71px 72px, transparent 73px 100px, #d8b86628 101px 102px, transparent 103px), repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 64px), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 64px), linear-gradient(#0d1f42f2, #0a1936f2); box-shadow: 0 0 0 1px #06102a, 0 0 0 2px #d8b86655, 0 0 50px #2a4d9a55, 0 24px 60px #000b; }
+    html[data-theme="age-of-exploration"] main h1 { letter-spacing: .06em; }
+    html[data-theme="age-of-exploration"] main h1::after { content: "✦  ·  ·  ·"; display: block; margin-top: 6px; color: #d8b866; font-size: .8rem; letter-spacing: .5em; }
+    html[data-theme="age-of-exploration"] input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), html[data-theme="age-of-exploration"] select, html[data-theme="age-of-exploration"] textarea { background: var(--card); color: var(--ink); }
+    html[data-theme="age-of-exploration"] .perk-node { padding-top: 16px; border: 1px solid #d8b86644; border-left: 1px solid #d8b86644; border-radius: 2px; background: #0a1936d9; box-shadow: none; }
+    html[data-theme="age-of-exploration"] .perk-node::before { content: "✦"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 0 5px; background: #0d1f42; color: #7f8db4; font-size: 17px; line-height: 1; }
+    html[data-theme="age-of-exploration"] .perk-node .perk-name { color: #f0e5c3; }
+    html[data-theme="age-of-exploration"] .perk-node[aria-disabled="false"] { border-color: #d8b86699; }
+    html[data-theme="age-of-exploration"] .perk-node[aria-disabled="false"]::before { color: #d8b866; }
+    html[data-theme="age-of-exploration"] .perk-node[aria-disabled="false"]:hover { box-shadow: 0 0 18px #d8b86644; }
+    html[data-theme="age-of-exploration"] .perk-node[aria-pressed="true"], html[data-theme="age-of-exploration"] .perk-node.is-pinned { background: #15306a; border-color: #f0d98f; box-shadow: 0 0 22px #f0d98f44; }
+    html[data-theme="age-of-exploration"] .perk-node[aria-pressed="true"]::before, html[data-theme="age-of-exploration"] .perk-node.is-pinned::before { color: #fff6c2; text-shadow: 0 0 8px #ffd86b, 0 0 16px #ffd86b99; background: #15306a; }
+    html[data-theme="age-of-exploration"] .perk-node[aria-pressed="true"] .perk-name { color: #fff3c0; }
+    html[data-theme="age-of-exploration"] .map-route { stroke: #6f86b8; stroke-width: 1.3; stroke-dasharray: 2 6; stroke-linecap: round; }
+    html[data-theme="age-of-exploration"] .map-route.is-available { stroke: #d8b866; stroke-dasharray: 3 6; }
+    html[data-theme="age-of-exploration"] .map-route.is-selected { stroke: #f0d98f; stroke-width: 1.9; stroke-dasharray: none; filter: drop-shadow(0 0 4px #ffd86b); }
+    .star-dot { fill: #f0d98f; filter: drop-shadow(0 0 4px #ffd86b); }
+    .star-dot.is-dim { fill: #6f86b8; filter: none; }
+
+    /* ----- Early American: a broadsheet gazette (no eagle) ----- */
+    html[data-theme="early-american"] {
+      --ink: #1c1812; --muted: #5a5142; --accent: #1c1812; --accent-dark: #000; --accent-soft: #e3d6b3; --gold: #8a1f1f; --danger: #8a1f1f;
+      --bg: #b9ab8a; --paper: #eee3c6; --panel: #e6d9b8; --line: #bfae83; --line-strong: #6b5f47;
+      --card: #f3e9cf; --card-locked: #e2d5b0; --chip-bg: #dccd9f; --chip-ink: #3d3526; --ready-bg: #e9c9a8; --ready-ink: #7a1c1c; --accent-edge: #8c7d57; --body-ink: #2b251b; --on-accent: #f1e8cf;
+      --brand-ink: #1c1812; --head-muted: #4d4536; --step-off: #8c7d57; --step-on: #1c1812;
+      --font-body: "Old Standard TT", Georgia, "Times New Roman", serif; --font-serif: "Playfair Display", "Old Standard TT", Georgia, serif; --font-brand: "UnifrakturCook", "Old Standard TT", Georgia, serif;
+      --radius: 0px;
+      --bg-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27240%27%20height=%27240%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.9%27%20numOctaves=%273%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.22%20%200%200%200%200%20.19%20%200%200%200%200%20.12%20%200%200%200%20.6%200%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23g)%27/%3E%3C/svg%3E"), radial-gradient(ellipse at center, #cdc09c, #a39571);
+    }
+    html[data-theme="early-american"] .app-header { flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 6px; border-top: 4px double #1c1812; }
+    html[data-theme="early-american"] .brand { font-size: clamp(2.3rem, 9vw, 3.8rem); line-height: 1.05; text-align: center; }
+    html[data-theme="early-american"] .brand::before { content: "The "; font-size: .5em; }
+    html[data-theme="early-american"] .brand::after { content: " Gazette"; font-size: .5em; }
+    html[data-theme="early-american"] .app-title { display: block; font-size: .7rem; letter-spacing: .3em; }
+    html[data-theme="early-american"] .dateline { display: flex; justify-content: space-between; gap: 10px; width: min(100%, 820px); padding: 4px 6px; border-top: 1px solid #1c1812; border-bottom: 3px double #1c1812; font: 700 .68rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #1c1812; }
+    html[data-theme="early-american"] main { border: 1px solid #1c1812; border-radius: 0; background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27240%27%20height=%27240%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.9%27%20numOctaves=%273%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.22%20%200%200%200%200%20.19%20%200%200%200%200%20.12%20%200%200%200%20.6%200%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23g)%27/%3E%3C/svg%3E"); box-shadow: 7px 7px 0 #1c181233; }
+    html[data-theme="early-american"] main::before { content: ""; position: absolute; inset: 7px; border: 3px double #1c1812; pointer-events: none; }
+    html[data-theme="early-american"] main h1 { padding: 8px 0; border-top: 4px double #1c1812; border-bottom: 1px solid #1c1812; text-align: center; text-transform: uppercase; letter-spacing: .07em; }
+    html[data-theme="early-american"] .intro { text-align: justify; hyphens: auto; }
+    html[data-theme="early-american"] main h2 { border-bottom: 1px solid #1c1812; padding-bottom: 3px; text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; }
+    html[data-theme="early-american"] button, html[data-theme="early-american"] input, html[data-theme="early-american"] select, html[data-theme="early-american"] textarea, html[data-theme="early-american"] .choice span, html[data-theme="early-american"] fieldset { border-radius: 0; }
+    html[data-theme="early-american"] button { font-family: var(--font-serif); letter-spacing: .06em; text-transform: uppercase; }
+    html[data-theme="early-american"] .tree-choice-button, html[data-theme="early-american"] .equipment-tab { border-radius: 0; }
+    html[data-theme="early-american"] .perk-node { border: 1px solid #1c1812; border-left: 1px solid #1c1812; border-radius: 0; box-shadow: none; background: var(--card); }
+    html[data-theme="early-american"] .perk-node .perk-name { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid #1c181255; padding-bottom: 3px; }
+    html[data-theme="early-american"] .perk-node[aria-disabled="true"] { background: repeating-linear-gradient(45deg, transparent 0 5px, #1c18120f 5px 6px), var(--card-locked); }
+    html[data-theme="early-american"] .perk-node::after { border-radius: 0; }
+    html[data-theme="early-american"] .perk-node[aria-pressed="true"], html[data-theme="early-american"] .perk-node.is-pinned { background: #1c1812; border-color: #1c1812; box-shadow: 3px 3px 0 #1c181240; }
+    html[data-theme="early-american"] .perk-node[aria-pressed="true"] .perk-name, html[data-theme="early-american"] .perk-node[aria-pressed="true"] .perk-description, html[data-theme="early-american"] .perk-node[aria-pressed="true"] .perk-cost { color: #f1e8cf; }
+    html[data-theme="early-american"] .perk-node[aria-pressed="true"] .perk-name { border-color: #f1e8cf66; }
+    html[data-theme="early-american"] .perk-node[aria-pressed="true"]::after { background: #f1e8cf; color: #1c1812; }
+    html[data-theme="early-american"] .map-route { stroke: #6b5f47; stroke-width: 2; stroke-dasharray: none; }
+    html[data-theme="early-american"] .map-route.is-available { stroke: #8a1f1f; stroke-dasharray: 5 5; }
+    html[data-theme="early-american"] .map-route.is-selected { stroke: #1c1812; stroke-width: 3; }
+    @media (max-width: 720px) { html[data-theme="early-american"] .dateline span:nth-child(2) { display: none; } }
+
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="vein-wobble" filterUnits="userSpaceOnUse" x="-200" y="-200" width="4000" height="6000"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
   <header class="app-header">
     <span class="brand">Undertow</span>
     <span class="app-title">Character Builder</span>
   </header>
+  <div class="dateline" aria-hidden="true"><span>Vol. I</span><span>Printed for the Undertow Company</span><span>Price: one penny</span></div>
   <nav class="stepper" aria-label="Progress">
     <ol>
       <li><span>Details</span></li><li><span>Stats</span></li><li><span>Skills</span></li>
@@ -458,6 +659,24 @@
   </nav>
   <main>
     <section id="character-screen">
+      <fieldset class="period-picker" id="time-period-picker">
+        <legend>Choose a time period</legend>
+        <div class="period-grid" role="group" aria-label="Time period">
+          <button class="period-btn" type="button" data-period="fantasy" aria-pressed="true">Fantasy</button>
+          <button class="period-btn" type="button" data-period="greco-roman" aria-pressed="false">Greco-Roman</button>
+          <button class="period-btn" type="button" data-period="medieval" aria-pressed="false">Medieval</button>
+          <button class="period-btn" type="button" data-period="age-of-exploration" aria-pressed="false">Age of Exploration</button>
+          <button class="period-btn" type="button" data-period="early-american" aria-pressed="false">Early American</button>
+          <button class="period-btn" type="button" data-period="modern" aria-pressed="false">Modern</button>
+          <button class="period-btn" type="button" data-period="sci-fi" aria-pressed="false">Sci-fi</button>
+          <button class="period-btn" id="custom-period-button" type="button" aria-pressed="false">Custom</button>
+        </div>
+        <p id="time-period-current" class="time-period-current" aria-live="polite">Currently set to: Fantasy</p>
+        <div id="custom-period-editor" class="custom-period-editor" hidden>
+          <input id="custom-period-name" type="text" maxlength="40" placeholder="Enter a time period" aria-label="Custom time period">
+          <button id="apply-custom-period" type="button">Set</button>
+        </div>
+      </fieldset>
       <h1>Create a Character</h1>
       <p class="intro">Start by filling in the details below.</p>
       <form id="character-form">
@@ -501,10 +720,10 @@
     <section id="skills-screen" hidden>
       <button class="back-button" type="button" data-back="stats-screen" aria-label="Back to major stats">←</button>
       <h1>Distribute Skill Points</h1>
-      <p class="intro">Each skill starts at its category value and cannot go below it or exceed 80. Distribute 100 + your full Knowledge value in bonus points across skills or reserve points for perks later. Enter whole numbers only.</p>
+      <p class="intro">Each skill starts at its category value and cannot go below it or exceed 80. Distribute 125 + your full Knowledge value in bonus points across your skills. Whatever you do not spend on skills is kept automatically as your reserve for perks and equipment. Enter whole numbers only.</p>
       <form id="skills-form">
         <div id="skill-groups"></div>
-        <div class="skill-row"><label for="reserve-points">Reserve for perks and equipment</label><input id="reserve-points" type="number" min="0" step="1" value="0" required></div>
+        <div class="skill-row reserve-row"><label for="reserve-points">Reserve for perks and equipment (automatic)</label><input id="reserve-points" type="number" min="0" step="1" value="0" readonly tabindex="-1" aria-readonly="true"></div>
         <p class="allocation-total" id="allocation-total" aria-live="polite"></p>
         <p id="skills-error" class="error" role="alert"></p>
         <button id="skills-continue" type="submit" disabled>Continue</button>
@@ -516,21 +735,7 @@
       <button class="back-button" type="button" data-back="skills-screen" aria-label="Back to skills">←</button>
       <h1>Perks</h1>
       <p class="intro">Select a perk to spend its cost, and select it again to remove it. Dashed branches show the next perks you can take; solid branches show perks you have selected.</p>
-      <div class="time-period-picker">
-        <label class="time-period-title" for="time-period-slider">Time period</label>
-        <div class="time-period-controls">
-          <input id="time-period-slider" type="range" min="0" max="7" step="1" value="0" list="time-period-options" aria-label="Time period">
-          <datalist id="time-period-options">
-            <option value="0" label="Fantasy"></option><option value="1" label="Greco-Roman"></option><option value="2" label="Medieval"></option><option value="3" label="Age of Exploration"></option><option value="4" label="Colonial age"></option><option value="5" label="early American"></option><option value="6" label="modern"></option><option value="7" label="Sci-fi"></option>
-          </datalist>
-          <button id="custom-period-button" type="button">Custom</button>
-        </div>
-        <p id="time-period-current" class="time-period-current" aria-live="polite">Currently set to: Fantasy</p>
-        <div id="custom-period-editor" class="custom-period-editor" hidden>
-          <input id="custom-period-name" type="text" maxlength="40" placeholder="Enter a time period" aria-label="Custom time period">
-          <button id="apply-custom-period" type="button">Set</button>
-        </div>
-      </div>
+      <p class="tree-hint">Swipe sideways to see the whole tree. Tap a perk to take it.</p>
       <p id="perk-status" class="perk-status" aria-live="polite"></p>
       <div class="cryptex-picker" role="group" aria-label="Skill tree selector">
         <button class="tree-choice-button" type="button" data-tree-index="0" aria-pressed="true">Bludgeon</button>
@@ -999,12 +1204,22 @@
       <button id="save-character-button" type="button" disabled>Save Character</button>
       <p id="save-status" role="status" aria-live="polite"></p>
       <button id="print-button" type="button" disabled>Print / Save as PDF</button>
+      <button id="print-safari-button" type="button" disabled>Print on iPhone / iPad (Safari)</button>
+      <p class="print-note">Safari button: opens a page-by-page preview with the border on every sheet, then prints from there. On iPhone you can also pinch outward on the print preview to save it as a PDF.</p>
     </section>
   </main>
   
   
   
-  <section id="print-sheet" class="print-only" hidden aria-label="Character sheet"></section>
+  <section id="print-sheet" class="sheet-root" aria-label="Character sheet"></section>
+  <div id="print-preview" hidden role="dialog" aria-label="Print preview">
+    <div class="pv-bar">
+      <p><strong>Print preview.</strong> Tap Print, then choose your printer or pinch outward on the preview to save a PDF. If nothing opens, use Share &rarr; Print in Safari.</p>
+      <button id="pv-print" type="button">Print</button>
+      <button id="pv-close" class="pv-close" type="button">Close</button>
+    </div>
+    <div class="pv-scroll"><div class="pv-wrap" id="pv-wrap"><div id="pv-stage" class="sheet-root"></div></div></div>
+  </div>
   
 
   <script>
@@ -1203,7 +1418,7 @@
     };
 
     // ---------- Armory: equipment catalog, quality and traits ----------
-    // Cost is in points. Items with cost 0 had no price in the rules text yet, so they show as Free: edit `cost` to change that.
+    // Cost is in points. Your first 2 pieces of Equipment (the Equipment tab, not weapons or armor) are free; after that each costs its listed price.
     const equipmentQualities = [
       { id: 'shoddy', label: 'Shoddy', traits: 0, rule: 'Half cost. Whenever you use this item, roll 1d8; on a 1 the item breaks. It may be repairable, depending on the item.' },
       { id: 'standard', label: 'Standard', traits: 0, rule: 'Regular cost. The normal version of the item.' },
@@ -1254,19 +1469,19 @@
       { id: 'leather-armor', category: 'armor', name: 'Leather armor', description: 'Plus 15 armor points.', tags: ['Worn'], cost: 10 },
       { id: 'chain-mail', category: 'armor', name: 'Chain mail', description: 'Plus 20 armor points.', tags: ['Worn'], cost: 15 },
       { id: 'kevlar', category: 'armor', name: 'Kevlar', description: 'Plus 30 armor points, ignored by melee weapons.', tags: ['Worn'], cost: 10 },
-      { id: 'gas-mask', category: 'gear', name: 'Gas mask', description: 'Can be worn to protect against any airborne condition.', cost: 0 },
-      { id: 'rope', category: 'gear', name: 'Rope', description: 'Used to scale anything, but with a high risk of falling.', cost: 0 },
-      { id: 'watch', category: 'gear', name: 'Watch', description: 'Tells time.', cost: 0 },
-      { id: 'compass', category: 'gear', name: 'Compass', description: 'Tells direction and gives -10 to Navigate while using it.', cost: 0 },
-      { id: 'paper', category: 'gear', name: 'Paper', description: 'Can be written on with pen, pencil or charcoal.', cost: 0 },
-      { id: 'pen', category: 'gear', name: 'Pen', description: 'Can be used to write on things, or to attack in a pinch.', cost: 0 },
-      { id: 'torch', category: 'gear', name: 'Torch (or flashlight)', description: 'Can be used to see in the dark.', cost: 0 },
-      { id: 'toolbox', category: 'gear', name: 'Toolbox', description: 'Adds inventory space and gives you basic tools.', cost: 0 },
-      { id: 'climbing-gear', category: 'gear', name: 'Climbing gear', description: 'Can be used to scale anything with low risk of falling.', cost: 0 },
-      { id: 'lockpicks', category: 'gear', name: 'Lockpicks', description: 'Can be used to pick a lock.', cost: 0 },
-      { id: 'crowbar', category: 'gear', name: 'Crowbar', description: 'Can be used to pry things open, or as a weapon.', cost: 0 },
-      { id: 'smoke-bombs', category: 'gear', name: 'Smoke bombs', description: 'Obscures 6 squares in combat.', cost: 0 },
-      { id: 'flare-gun', category: 'gear', name: 'Flare gun', description: 'Emits a firework-like blast when used.', cost: 0 },
+      { id: 'gas-mask', category: 'gear', name: 'Gas mask', description: 'Can be worn to protect against any airborne condition.', cost: 5 },
+      { id: 'rope', category: 'gear', name: 'Rope', description: 'Used to scale anything, but with a high risk of falling.', cost: 5 },
+      { id: 'watch', category: 'gear', name: 'Watch', description: 'Tells time.', cost: 5 },
+      { id: 'compass', category: 'gear', name: 'Compass', description: 'Tells direction and gives -10 to Navigate while using it.', cost: 5 },
+      { id: 'paper', category: 'gear', name: 'Paper', description: 'Can be written on with pen, pencil or charcoal.', cost: 5 },
+      { id: 'pen', category: 'gear', name: 'Pen', description: 'Can be used to write on things, or to attack in a pinch.', cost: 5 },
+      { id: 'torch', category: 'gear', name: 'Torch (or flashlight)', description: 'Can be used to see in the dark.', cost: 5 },
+      { id: 'toolbox', category: 'gear', name: 'Toolbox', description: 'Adds inventory space and gives you basic tools.', cost: 5 },
+      { id: 'climbing-gear', category: 'gear', name: 'Climbing gear', description: 'Can be used to scale anything with low risk of falling.', cost: 5 },
+      { id: 'lockpicks', category: 'gear', name: 'Lockpicks', description: 'Can be used to pick a lock.', cost: 5 },
+      { id: 'crowbar', category: 'gear', name: 'Crowbar', description: 'Can be used to pry things open, or as a weapon.', cost: 5 },
+      { id: 'smoke-bombs', category: 'gear', name: 'Smoke bombs', description: 'Obscures 6 squares in combat.', cost: 5 },
+      { id: 'flare-gun', category: 'gear', name: 'Flare gun', description: 'Emits a firework-like blast when used.', cost: 5 },
       { id: 'ammo-handgun', category: 'ammo', stack: true, pack: '15 bullets', name: 'Handgun ammunition', description: 'Ammunition for handguns.', cost: 5 },
       { id: 'ammo-sniper', category: 'ammo', stack: true, pack: '15 bullets', name: 'Sniper rifle ammunition', description: 'Ammunition for sniper rifles.', cost: 5 },
       { id: 'ammo-hunting', category: 'ammo', stack: true, pack: '15 bullets', name: 'Hunting rifle ammunition', description: 'Ammunition for hunting rifles.', cost: 5 },
@@ -1286,10 +1501,19 @@
         : qualityId === 'relic' ? item.cost + 15
         : item.cost;
     }
-    function entryCost(entry) {
+    const FREE_GEAR_PICKS = 2;
+    function gearEntries() { return equipment.filter((entry) => catalogById[entry.itemId]?.category === 'gear'); }
+    function freeGearPicksLeft() { return Math.max(0, FREE_GEAR_PICKS - gearEntries().length); }
+    // The first two Equipment entries are free at Standard quality; quality upgrades on them still cost extra.
+    function entryCostAt(entry, qualityId) {
       const item = catalogById[entry.itemId];
-      return item ? qualityCost(item, entry.quality) * (entry.quantity || 1) : 0;
+      if (!item) return 0;
+      let cost = qualityCost(item, qualityId);
+      if (item.category === 'gear' && gearEntries().slice(0, FREE_GEAR_PICKS).includes(entry)) cost = Math.max(0, cost - item.cost);
+      return cost;
     }
+    function entryCost(entry) { return entryCostAt(entry, entry.quality) * (catalogById[entry.itemId]?.stack ? (entry.quantity || 1) : 1); }
+    function nextAddCost(item) { return item.category === 'gear' && freeGearPicksLeft() > 0 ? 0 : qualityCost(item, 'standard'); }
     function equipmentPointsSpent() { return equipment.reduce((total, entry) => total + entryCost(entry), 0); }
     function equipmentRemaining() { return (Number(reserveInput.value) || 0) - perkPointsSpent(); }
     function costText(points) { return points === 0 ? 'Free' : `${points} pt${points === 1 ? '' : 's'}`; }
@@ -1314,15 +1538,16 @@
     }
     function addEquipment(itemId) {
       const item = catalogById[itemId];
-      if (!item || qualityCost(item, 'standard') > equipmentRemaining()) return;
+      if (!item || nextAddCost(item) > equipmentRemaining()) return;
       const existing = item.stack ? equipment.find((entry) => entry.itemId === itemId) : null;
       if (existing) existing.quantity += 1;
       else equipment.push({ itemId, quality: 'standard', traits: [], quantity: 1 });
       renderEquipment();
     }
     function renderEquipment() {
+      while (equipmentRemaining() < 0 && equipment.length) equipment.pop();
       const remaining = equipmentRemaining();
-      document.getElementById('equipment-status').textContent = `Equipment points: ${remaining} available · ${equipmentPointsSpent()} spent on equipment`;
+      document.getElementById('equipment-status').textContent = `Equipment points: ${remaining} available · ${equipmentPointsSpent()} spent · Free equipment picks left: ${freeGearPicksLeft()} of ${FREE_GEAR_PICKS}`;
       renderOwnedEquipment(remaining);
       renderEquipmentShop(remaining);
       const body = document.getElementById('equipment-reference-body');
@@ -1378,11 +1603,11 @@
           const controls = h('div', 'owned-controls');
           const qualityLabel = h('label', '', 'Quality');
           const select = h('select');
-          const currentCost = qualityCost(item, entry.quality);
+          const currentCost = entryCostAt(entry, entry.quality);
           equipmentQualities.forEach((q) => {
-            const option = h('option', '', `${q.label} · ${costText(qualityCost(item, q.id))}`);
+            const option = h('option', '', `${q.label} · ${costText(entryCostAt(entry, q.id))}`);
             option.value = q.id;
-            option.disabled = q.id !== entry.quality && qualityCost(item, q.id) - currentCost > remaining;
+            option.disabled = q.id !== entry.quality && entryCostAt(entry, q.id) - currentCost > remaining;
             select.append(option);
           });
           select.value = entry.quality;
@@ -1460,10 +1685,10 @@
         if (item.damage) card.append(h('p', 'inventory-weapon-stats', `Damage: ${item.damage}`));
         card.append(h('p', 'inventory-description', item.description));
         const foot = h('div', 'shop-foot');
-        foot.append(h('span', 'cost', item.stack ? `${costText(item.cost)} · ${item.pack}` : costText(item.cost)));
+        foot.append(h('span', 'cost', item.stack ? `${costText(item.cost)} · ${item.pack}` : item.category === 'gear' && freeGearPicksLeft() > 0 ? 'Free pick' : costText(item.cost)));
         const add = h('button', '', item.stack ? 'Add pack' : 'Add');
         add.type = 'button';
-        add.disabled = qualityCost(item, 'standard') > remaining;
+        add.disabled = nextAddCost(item) > remaining;
         add.setAttribute('aria-label', `Add ${item.name}`);
         add.addEventListener('click', () => addEquipment(item.id));
         foot.append(add);
@@ -1637,8 +1862,20 @@
             const from = anchor(parent), to = anchor(child);
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             const middleY = (from.bottom + to.top) / 2;
-            line.setAttribute('d', 'M ' + from.x + ' ' + from.bottom + ' L ' + from.x + ' ' + middleY + ' L ' + to.x + ' ' + middleY + ' L ' + to.x + ' ' + to.top);
+            const theme = document.documentElement.dataset.theme;
+            let d;
+            if (theme === 'age-of-exploration') d = 'M ' + from.x + ' ' + from.bottom + ' L ' + to.x + ' ' + to.top; // constellation: straight lines between stars
+            else if (theme === 'greco-roman') d = 'M ' + from.x + ' ' + from.bottom + ' C ' + from.x + ' ' + middleY + ', ' + to.x + ' ' + middleY + ', ' + to.x + ' ' + to.top; // marble vein
+            else d = 'M ' + from.x + ' ' + from.bottom + ' L ' + from.x + ' ' + middleY + ' L ' + to.x + ' ' + middleY + ' L ' + to.x + ' ' + to.top;
+            line.setAttribute('d', d);
             line.setAttribute('class', selected ? 'map-route is-selected' : 'map-route is-available'); svg.append(line);
+            if (theme === 'age-of-exploration') {
+              [[from.x, from.bottom], [to.x, to.top]].forEach(([cx, cy]) => {
+                const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                star.setAttribute('cx', cx); star.setAttribute('cy', cy); star.setAttribute('r', selected ? 3.2 : 2.4);
+                star.setAttribute('class', selected ? 'star-dot' : 'star-dot is-dim'); svg.append(star);
+              });
+            }
           });
         });
       });
@@ -1647,21 +1884,29 @@
       { label: 'Bludgeon', panel: document.getElementById('bludgeon-perk-tree'), periods: ['all'] },
       { label: 'Throw', panel: document.getElementById('throw-perk-tree'), periods: ['all'] },
       { label: 'Firearm (Modern)', panel: document.getElementById('firearm-perk-tree'), periods: ['modern', 'custom'] },
-      { label: 'Archer', panel: document.getElementById('archer-perk-tree'), periods: ['fantasy', 'greco-roman', 'medieval', 'age-of-exploration', 'colonial-age', 'early-american', 'modern', 'custom'] },
+      { label: 'Archer', panel: document.getElementById('archer-perk-tree'), periods: ['fantasy', 'greco-roman', 'medieval', 'age-of-exploration', 'early-american', 'modern', 'custom'] },
       { label: 'Craft', panel: document.getElementById('craft-perk-tree'), periods: ['all'] },
       { label: 'Acrobatics', panel: document.getElementById('acrobatics-perk-tree'), periods: ['all'] },
-      { label: 'Sword', panel: document.getElementById('sword-perk-tree'), periods: ['fantasy', 'greco-roman', 'medieval', 'age-of-exploration', 'colonial-age', 'early-american', 'modern', 'custom'] },
+      { label: 'Sword', panel: document.getElementById('sword-perk-tree'), periods: ['fantasy', 'greco-roman', 'medieval', 'age-of-exploration', 'early-american', 'modern', 'custom'] },
       { label: 'Cook', panel: document.getElementById('cook-perk-tree'), periods: ['all'] },
       { label: 'Vehicle', panel: document.getElementById('vehicle-perk-tree'), periods: ['modern', 'sci-fi', 'custom'] },
       { label: 'Doctor', panel: document.getElementById('doctor-perk-tree'), periods: ['all'] },
       { label: 'Reaction', panel: document.getElementById('reaction-perk-tree'), periods: ['all'] },
       { label: 'Custom', panel: document.getElementById('custom-perk-panel'), periods: ['all'] }
     ];
+    // Wrap each skill tree so it can scroll sideways on a phone while keeping its real branching layout.
+    document.querySelectorAll('[id$="-perk-tree"]').forEach((tree) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'tree-scroll';
+      tree.before(wrap);
+      wrap.append(tree);
+    });
+    perkTreeChoices.forEach((choice) => { const wrap = choice.panel.closest('.tree-scroll'); if (wrap) choice.panel = wrap; });
     const timePeriods = [
-      { id: 'fantasy', label: 'Fantasy' }, { id: 'greco-roman', label: 'Greco-Roman' },
-      { id: 'medieval', label: 'Medieval' }, { id: 'age-of-exploration', label: 'Age of Exploration' },
-      { id: 'colonial-age', label: 'Colonial age' }, { id: 'early-american', label: 'early American' },
-      { id: 'modern', label: 'modern' }, { id: 'sci-fi', label: 'Sci-fi' }
+      { id: 'fantasy', label: 'Fantasy', theme: 'fantasy' }, { id: 'greco-roman', label: 'Greco-Roman', theme: 'greco-roman' },
+      { id: 'medieval', label: 'Medieval', theme: 'medieval' }, { id: 'age-of-exploration', label: 'Age of Exploration', theme: 'age-of-exploration' },
+      { id: 'early-american', label: 'Early American', theme: 'early-american' },
+      { id: 'modern', label: 'Modern', theme: 'classic' }, { id: 'sci-fi', label: 'Sci-fi', theme: 'classic' }
     ];
     let activeTimePeriod = timePeriods[0];
     let activePerkTreeIndex = 0;
@@ -1680,11 +1925,7 @@
       document.querySelectorAll('.tree-choice-button').forEach((button) => {
         const choiceIndex = Number(button.dataset.treeIndex);
         const choice = perkTreeChoices[choiceIndex];
-        if (!choice || !Array.isArray(choice.periods)) {
-          button.hidden = true;
-          button.disabled = true;
-          return;
-        }
+        if (!choice || !Array.isArray(choice.periods)) { button.hidden = true; button.disabled = true; return; }
         const availableForPeriod = choice.periods.includes('all') || choice.periods.includes(activeTimePeriod.id);
         button.disabled = !availableForPeriod;
         button.setAttribute('aria-pressed', String(choiceIndex === activePerkTreeIndex));
@@ -1697,21 +1938,23 @@
       choosePerkTree(available[(position + direction + available.length) % available.length]);
     }
     document.querySelectorAll('.tree-choice-button').forEach((choice) => choice.addEventListener('click', () => choosePerkTree(Number(choice.dataset.treeIndex))));
-    const timePeriodSlider = document.getElementById('time-period-slider');
     const customPeriodEditor = document.getElementById('custom-period-editor');
     const customPeriodName = document.getElementById('custom-period-name');
+    // Choosing a period restyles the whole site (html[data-theme]) and decides which trees exist.
     function updateTimePeriod(period) {
       activeTimePeriod = period;
+      document.documentElement.dataset.theme = period.theme || 'classic';
+      document.querySelectorAll('.period-btn[data-period]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.period === period.id)));
+      document.getElementById('custom-period-button').setAttribute('aria-pressed', String(period.id === 'custom'));
       document.getElementById('time-period-current').textContent = period.id === 'custom' ? 'Currently set to: Custom — ' + period.label : 'Currently set to: ' + period.label;
-      timePeriodSlider.setAttribute('aria-valuetext', period.label);
       const visibleTrees = availablePerkTreeIndices();
       if (!visibleTrees.includes(activePerkTreeIndex)) activePerkTreeIndex = visibleTrees[0];
       choosePerkTree(activePerkTreeIndex);
     }
-    timePeriodSlider.addEventListener('input', () => {
+    document.querySelectorAll('.period-btn[data-period]').forEach((button) => button.addEventListener('click', () => {
       customPeriodEditor.hidden = true;
-      updateTimePeriod(timePeriods[Number(timePeriodSlider.value)]);
-    });
+      updateTimePeriod(timePeriods.find((period) => period.id === button.dataset.period) || timePeriods[0]);
+    }));
     document.getElementById('custom-period-button').addEventListener('click', () => {
       customPeriodEditor.hidden = !customPeriodEditor.hidden;
       if (!customPeriodEditor.hidden) { customPeriodName.value = activeTimePeriod.id === 'custom' ? activeTimePeriod.label : ''; customPeriodName.focus(); }
@@ -1720,7 +1963,7 @@
       const label = customPeriodName.value.trim();
       if (!label) { customPeriodName.focus(); return; }
       customPeriodEditor.hidden = true;
-      updateTimePeriod({ id: 'custom', label });
+      updateTimePeriod({ id: 'custom', label, theme: 'classic' });
     }
     document.getElementById('apply-custom-period').addEventListener('click', applyCustomPeriod);
     customPeriodName.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); applyCustomPeriod(); } });
@@ -1730,7 +1973,7 @@
       if (event.key === 'ArrowLeft') { event.preventDefault(); chooseNextPerkTree(-1); }
       else if (event.key === 'ArrowRight') { event.preventDefault(); chooseNextPerkTree(1); }
     });
-    choosePerkTree(0);
+    updateTimePeriod(timePeriods[0]);
 
     window.addEventListener('resize', drawAllPerkBranches);
     function updatePerkTree() {
@@ -1970,20 +2213,19 @@
     const initialStatSelects = addStatSelects(statsFields, 'stat');
     const finalStatSelects = [];
 
-    function budgetFor(values) { return 100 + (Number(values.knowledge) || 0); }
+    function budgetFor(values) { return 125 + (Number(values.knowledge) || 0); }
     function bonusOf(input) { return input.value === '' ? 0 : Math.max(0, Number(input.value) - Number(input.min || 0)); }
+    // The reserve is automatic: whatever is left after the skill bonuses are spent.
     function clampAllocation(inputs, reserve, budget) {
       inputs.forEach((input) => {
         const otherSpent = inputs.filter((other) => other !== input).reduce((sum, other) => sum + bonusOf(other), 0);
-        const available = Math.max(0, budget - otherSpent - (Number(reserve.value) || 0));
+        const available = Math.max(0, budget - otherSpent);
         const maxValue = Math.min(80, Number(input.min || 0) + available);
         input.max = String(maxValue);
         if (input.value !== '' && Number(input.value) > maxValue) input.value = String(maxValue);
       });
-      let skillSpent = inputs.reduce((sum, input) => sum + bonusOf(input), 0);
-      reserve.max = String(Math.max(0, budget - skillSpent));
-      if (Number(reserve.value) > Number(reserve.max)) reserve.value = reserve.max;
-      skillSpent = inputs.reduce((sum, input) => sum + bonusOf(input), 0);
+      const skillSpent = inputs.reduce((sum, input) => sum + bonusOf(input), 0);
+      reserve.value = String(Math.max(0, budget - skillSpent));
       return { skillSpent, reserveSpent: Number(reserve.value) || 0, total: skillSpent + (Number(reserve.value) || 0) };
     }
 
@@ -2063,7 +2305,7 @@
         error.textContent = message;
         input.setAttribute('aria-invalid', message ? 'true' : 'false');
       });
-      document.getElementById('allocation-total').textContent = `Bonus points used: ${totals.total} / ${budget} (skills plus reserve)`;
+      document.getElementById('allocation-total').textContent = `Skills: ${totals.skillSpent} points · Reserve for perks and equipment: ${totals.reserveSpent} points · Total: ${budget}`;
       document.getElementById('skills-continue').disabled = totals.total !== budget || !skillInputs.every((input) => input.value !== '' && input.checkValidity()) || !reserveInput.checkValidity();
     }
 
@@ -2168,17 +2410,17 @@
       });
 
       const reserveRow = document.createElement('div');
-      reserveRow.className = 'skill-row';
+      reserveRow.className = 'skill-row reserve-row';
       const reserveLabel = document.createElement('label');
       reserveLabel.htmlFor = 'final-reserve';
-      reserveLabel.textContent = 'Reserve for perks and equipment';
+      reserveLabel.textContent = 'Reserve left over (automatic)';
       finalReserve = document.createElement('input');
       finalReserve.id = 'final-reserve';
       finalReserve.type = 'number';
       finalReserve.min = '0';
       finalReserve.step = '1';
       finalReserve.value = String(Math.max(0, (Number(reserveInput.value) || 0) - perkPointsSpent()));
-      finalReserve.required = true;
+      finalReserve.readOnly = true; finalReserve.tabIndex = -1;
       finalReserve.addEventListener('input', updateFinalPage);
       finalReserve.addEventListener('change', updateFinalPage);
       reserveRow.append(reserveLabel, finalReserve);
@@ -2258,6 +2500,7 @@
       document.getElementById('save-character-button').disabled = !valid;
       document.getElementById('final-error').textContent = valid ? '' : invalidStats ? 'Choose a unique value for each major stat.' : invalidSkills ? 'Correct the highlighted skill values.' : invalidDetails ? 'Complete the character details.' : `Use exactly ${budget} points across skills and remaining reserve after perk costs.`;
       document.getElementById('print-button').disabled = !valid;
+      document.getElementById('print-safari-button').disabled = !valid;
     }
 
     function preparePrintSheet() {
@@ -2280,7 +2523,7 @@
       details.className = 'print-meta';
       const difficulty = new FormData(document.getElementById('character-form')).get('difficulty');
       const periodLabel = activeTimePeriod.id === 'custom' ? `Custom: ${activeTimePeriod.label}` : activeTimePeriod.label;
-      details.textContent = `${document.getElementById('final-occupation').value} · Age ${document.getElementById('final-age').value} · ${difficulty} difficulty · ${periodLabel}`;
+      details.textContent = `${document.getElementById('final-occupation').value} · Age ${document.getElementById('final-age').value} · ${difficulty} difficulty · ${periodLabel} · Unspent points: ${finalReserve.value || 0}`;
       identity.append(details);
       head.append(identity);
       pageOne.append(head);
@@ -2315,7 +2558,6 @@
         skillsGrid.append(group);
       });
       pageOne.append(skillsGrid);
-      sheet.append(pageOne);
 
       const pageTwo = document.createElement('section');
       pageTwo.className = 'print-page-two';
@@ -2396,6 +2638,20 @@
         group.append(heading, list);
         weapons.append(group);
       });
+      const glossary = document.createElement('section');
+      glossary.className = 'print-glossary';
+      const glossaryTitle = document.createElement('h2');
+      glossaryTitle.textContent = 'What the weapon tags mean';
+      const glossaryList = document.createElement('dl');
+      equipmentTagGlossary.forEach((entry) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt'); term.textContent = entry.tag;
+        const meaning = document.createElement('dd'); meaning.textContent = entry.text;
+        row.append(term, meaning);
+        glossaryList.append(row);
+      });
+      glossary.append(glossaryTitle, glossaryList);
+      pageOne.append(glossary);
       pageOne.append(weapons);
 
       const trackerGroup = document.createElement('section');
@@ -2645,12 +2901,43 @@
         perksGrid.append(perks);
       });
       pageTwo.append(perksGrid);
-      const reserve = document.createElement('p');
-      reserve.className = 'print-reserve';
-      reserve.textContent = `Points reserved for perks: ${finalReserve.value || 0}`;
-      pageTwo.append(reserve);
-      sheet.append(pageTwo);
+      // Lay the content out on fixed-size pages, each with its own border, so the border never drops off.
+      const groupTwo = [];
+      [...pageTwo.children].forEach((node) => {
+        if (node === perksGrid) {
+          [...perksGrid.children].forEach((section) => { const wrap = document.createElement('div'); wrap.className = 'print-perks'; wrap.append(section); groupTwo.push(wrap); });
+        } else groupTwo.push(node);
+      });
+      paginateSheet([[...pageOne.children], groupTwo]);
+    }
 
+    function paginateSheet(groups) {
+      const sheet = document.getElementById('print-sheet');
+      sheet.replaceChildren();
+      const newPage = () => {
+        const page = document.createElement('section');
+        page.className = 'sheet-page';
+        const border = document.createElement('img');
+        border.className = 'sheet-border';
+        border.alt = '';
+        border.src = './assets/print-new-outline.png';
+        const inner = document.createElement('div');
+        inner.className = 'sheet-inner';
+        page.append(border, inner);
+        sheet.append(page);
+        return inner;
+      };
+      groups.forEach((blocks) => {
+        let inner = newPage();
+        blocks.forEach((block) => {
+          inner.append(block);
+          if (inner.scrollHeight > inner.clientHeight + 1 && inner.children.length > 1) {
+            block.remove();
+            inner = newPage();
+            inner.append(block);
+          }
+        });
+      });
     }
 
     function readSavedCharacters() {
@@ -2821,10 +3108,9 @@
       const storedPeriod = character.timePeriod;
       if (storedPeriod?.id === 'custom') {
         customPeriodName.value = storedPeriod.label || 'Custom';
-        updateTimePeriod({ id: 'custom', label: storedPeriod.label || 'Custom' });
+        updateTimePeriod({ id: 'custom', label: storedPeriod.label || 'Custom', theme: 'classic' });
       } else {
         const storedPreset = timePeriods.find((period) => period.id === storedPeriod?.id) || timePeriods[0];
-        timePeriodSlider.value = String(timePeriods.indexOf(storedPreset));
         updateTimePeriod(storedPreset);
       }
       document.getElementById('name').value = character.name || '';
@@ -2924,16 +3210,45 @@
       border.src = './assets/print-new-outline.png';
     }
     warmPrintAssets();
-    document.getElementById('print-button').addEventListener('click', () => {
+    // Build the bordered pages, then print. window.print() is called straight from the tap (no awaits),
+    // because phone browsers ignore print() once it is deferred behind a promise.
+    function buildSheetForPrint() {
       updateFinalPage();
-      if (document.getElementById('print-button').disabled) return;
+      if (document.getElementById('print-button').disabled) return false;
       preparePrintSheet();
-      try {
-        window.print();
-      } catch (error) {
-        document.getElementById('final-error').textContent = 'Printing is not available in this browser. Open this page in Safari or Chrome and try again.';
-      }
-    });
+      return true;
+    }
+    function safePrint() {
+      try { window.print(); }
+      catch (error) { document.getElementById('final-error').textContent = 'Printing is not available in this browser. Open this page in Safari or Chrome and try again.'; }
+    }
+    document.getElementById('print-button').addEventListener('click', () => { if (buildSheetForPrint()) safePrint(); });
+
+    // Safari path: show the pages on screen first (so you can see the border on every sheet), then print from there.
+    const printPreview = document.getElementById('print-preview');
+    function fitPreview() {
+      if (printPreview.hidden) return;
+      const stage = document.getElementById('pv-stage');
+      const wrap = document.getElementById('pv-wrap');
+      const scale = Math.min(1, (window.innerWidth - 24) / (8.5 * 96));
+      stage.style.transform = `scale(${scale})`;
+      wrap.style.width = `${8.5 * 96 * scale}px`;
+      wrap.style.height = `${stage.offsetHeight * scale}px`;
+    }
+    function openPreview() {
+      const stage = document.getElementById('pv-stage');
+      stage.replaceChildren(...[...document.getElementById('print-sheet').children].map((page) => page.cloneNode(true)));
+      printPreview.hidden = false;
+      document.body.style.overflow = 'hidden';
+      fitPreview();
+      requestAnimationFrame(fitPreview);
+    }
+    function closePreview() { printPreview.hidden = true; document.body.style.overflow = ''; }
+    window.addEventListener('resize', fitPreview);
+    document.getElementById('print-safari-button').addEventListener('click', () => { if (buildSheetForPrint()) openPreview(); });
+    document.getElementById('pv-print').addEventListener('click', safePrint);
+    document.getElementById('pv-close').addEventListener('click', closePreview);
+    window.addEventListener('afterprint', () => { /* keep the preview open so you can print again */ });
   </script>
   <script>
     // Progress indicator: follows whichever screen is currently visible.
