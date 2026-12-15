@@ -7,7 +7,7 @@
   <title>Undertow Character Builder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=MedievalSharp&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=MedievalSharp&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=UnifrakturCook:wght@700&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     @font-face { font-family: "Trade Winds"; src: url("./fonts/trade-winds.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
     @font-face { font-family: "Libre Baskerville"; src: url("./fonts/libre-baskerville-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
@@ -30,7 +30,7 @@
       --line-strong: #cfc3ae;
       --radius: 12px;
       --shadow: 0 1px 2px #2b241a14, 0 12px 32px #2b241a14;
-      --card: #fff; --card-locked: var(--card-locked); --chip-bg: var(--chip-bg); --chip-ink: var(--chip-ink); --ready-bg: var(--ready-bg); --ready-ink: var(--ready-ink); --accent-edge: var(--accent-edge); --body-ink: var(--body-ink); --on-accent: #fff;
+      --card: #fff; --card-locked: #fbf9f4; --chip-bg: #efe9dd; --chip-ink: #7d7360; --ready-bg: #f8ebc9; --ready-ink: #7c5a14; --accent-edge: #e3cfae; --body-ink: #51493d; --on-accent: #fff;
       --brand-ink: var(--accent-dark); --head-muted: var(--muted); --step-off: var(--line-strong); --step-on: var(--accent); --bg-image: none;
       --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
@@ -275,6 +275,12 @@
     #inventory-screen > .perk-status + section .inventory-heading { border-top: 0; padding-top: 0; margin-top: 18px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
     .chip { padding: 3px 9px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-ink); font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+    .confirm-dialog { max-width: 420px; padding: 20px; border: 2px solid var(--accent); border-radius: 10px; background: var(--paper, #fffaf0); color: var(--ink, #222); }
+    .confirm-dialog::backdrop { background: #000a; }
+    .confirm-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+    .custom-item-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+    .custom-item-form .wide { grid-column: 1 / -1; }
+    .custom-item-form label { display: grid; gap: 4px; }
     .equipment-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
     .equipment-tab { flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; border-color: var(--line-strong); background: var(--card); color: var(--accent-dark); font: 700 .82rem var(--font-serif); }
     .equipment-tab:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
@@ -372,6 +378,10 @@
     .sheet-page:last-child { break-after: auto; page-break-after: auto; }
     .sheet-border { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
     .sheet-inner { position: absolute; top: .85in; left: .85in; right: .85in; bottom: .85in; overflow: hidden; }
+    .sheet-root .print-perk-tree-groups { column-count: 2; column-gap: 18px; }
+    .sheet-root .print-perk-tree-group { break-inside: avoid; margin: 0 0 4px; }
+    .sheet-root .print-perk-tree-title { margin: 3px 0 1px; font: 700 6.2pt "Libre Baskerville", serif; letter-spacing: .08em; text-transform: uppercase; color: #555; border-bottom: .5px solid #999; }
+    .sheet-root .print-perk-section h2 { font-size: 10pt; margin: 6px 0 2px; }
     .print-glossary { border: 1px solid #333; padding: 6px; margin: 10px 0; }
     .print-glossary h2 { margin: 0 0 4px; border: 0 !important; }
     .print-glossary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; margin: 0; font-size: 6.4pt; line-height: 1.25; }
@@ -468,8 +478,6 @@
     .dateline { display: none; }
     .tree-hint { display: none; margin: 0 0 12px; color: var(--muted); font-size: .8rem; }
     .print-note { margin: 8px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
-    #print-safari-button { margin-top: 10px; background: var(--card); color: var(--accent-dark); border-color: var(--line-strong); }
-    #print-safari-button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
 
     /* ---------- Perk trees on phones: the real tree, scrolled sideways ---------- */
     @media (max-width: 720px) {
@@ -642,7 +650,160 @@
     html[data-theme="early-american"] .map-route.is-selected { stroke: #1c1812; stroke-width: 3; }
     @media (max-width: 720px) { html[data-theme="early-american"] .dateline span:nth-child(2) { display: none; } }
 
-  </style>
+      /* =====================================================================
+       THEME UPGRADES: constellations, medieval manuscript art, cyberpunk
+       ===================================================================== */
+    /* ----- Real star-chart sky for Fantasy + Age of Exploration ----- */
+    html[data-theme="fantasy"] {
+      --bg-image: radial-gradient(60% 50% at 15% 0%, #43297a99, transparent), radial-gradient(50% 45% at 90% 100%, #1b5a6299, transparent), url("./assets/constellation-sky.svg");
+      --bg-size: auto, auto, 1000px 800px;
+    }
+    html[data-theme="age-of-exploration"] {
+      --bg-image: radial-gradient(70% 55% at 80% 0%, #17306399, transparent), radial-gradient(50% 45% at 10% 100%, #3a2b0e66, transparent), url("./assets/constellation-sky.svg");
+      --bg-size: auto, auto, 1000px 800px;
+    }
+    html[data-theme="age-of-exploration"] .perk-node::before { content: none; }
+    .perk-branch-art .con-label { font: italic 13px Georgia, serif; letter-spacing: .35em; text-transform: uppercase; fill: #d8b866; fill-opacity: .6; }
+    html[data-theme="fantasy"] .perk-branch-art .con-label { fill: #8a5bd0; }
+    .perk-branch-art .con-star .con-glow { fill: #cfe0ff; opacity: .10; }
+    .perk-branch-art .con-star .con-spike { fill: #cfd9f2; }
+    .perk-branch-art .con-star .con-core { fill: #fff; }
+    .perk-branch-art .con-star.is-ready .con-spike { fill: #f1d58b; }
+    .perk-branch-art .con-star.is-ready .con-glow { fill: #ffe9a8; opacity: .22; }
+    .perk-branch-art .con-star.is-lit .con-spike { fill: #fff6c2; filter: drop-shadow(0 0 5px #ffd86b); }
+    .perk-branch-art .con-star.is-lit .con-glow { fill: #ffe08a; opacity: .45; animation: con-twinkle 3.2s ease-in-out infinite; }
+    @keyframes con-twinkle { 50% { opacity: .22; } }
+    html[data-theme="fantasy"] .map-route, html[data-theme="age-of-exploration"] .map-route { stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    html[data-theme="fantasy"] .map-route.is-dim, html[data-theme="age-of-exploration"] .map-route.is-dim { stroke: #cfd9f2; stroke-opacity: .28; stroke-dasharray: 2 5; }
+    html[data-theme="fantasy"] .map-route.is-available, html[data-theme="age-of-exploration"] .map-route.is-available { stroke: #f1d58b; stroke-opacity: .7; }
+    html[data-theme="fantasy"] .map-route.is-selected, html[data-theme="age-of-exploration"] .map-route.is-selected { stroke: #fff2b8; stroke-width: 2.2; filter: drop-shadow(0 0 4px #ffd86b); }
+    html[data-theme="fantasy"] .perk-tree, html[data-theme="age-of-exploration"] .perk-tree { background: radial-gradient(ellipse at 50% 0%, #2a1d5a55, transparent 70%); border-radius: 8px; }
+    html[data-theme="fantasy"] .perk-node { padding-top: 14px; }
+    @media (prefers-reduced-motion: reduce) { .perk-branch-art .con-star.is-lit .con-glow { animation: none; } }
+
+    /* ----- Medieval: illuminated manuscript art ----- */
+    html[data-theme="medieval"] main::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit;
+      background:
+        url("./assets/medieval-corner.svg") top left / 120px 120px no-repeat,
+        url("./assets/medieval-corner-tr.svg") top right / 120px 120px no-repeat,
+        url("./assets/medieval-corner-bl.svg") bottom left / 120px 120px no-repeat,
+        url("./assets/medieval-corner-br.svg") bottom right / 120px 120px no-repeat;
+    }
+    html[data-theme="medieval"] main > section { position: relative; z-index: 1; }
+    html[data-theme="medieval"] main h1::after { height: 34px; margin-top: 4px; border: 0; background: url("./assets/medieval-band.svg") center / 100% 100% no-repeat; }
+    html[data-theme="medieval"] main h2 { display: flex; align-items: center; gap: 10px; }
+    html[data-theme="medieval"] main h2::after { content: ""; flex: 1; height: 16px; background: url("./assets/medieval-band.svg") left center / auto 100% repeat-x; opacity: .85; }
+    html[data-theme="medieval"] .brand::before { content: ""; display: inline-block; width: 52px; height: 52px; margin-right: 10px; vertical-align: middle; background: url("./assets/medieval-owl.svg") center / contain no-repeat; }
+    html[data-theme="medieval"] .stepper { background: url("./assets/medieval-band.svg") center bottom / auto 18px repeat-x; padding-bottom: 20px; }
+    html[data-theme="medieval"] .perk-node[aria-pressed="true"]::after { content: ""; position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; background: url("./assets/medieval-owl.svg") center / contain no-repeat; opacity: .9; }
+
+    /* ----- Cyberpunk (Sci-fi + Modern) ----- */
+    html[data-theme="cyberpunk"] {
+      color-scheme: dark;
+      --ink: #e6fbff; --muted: #8fb6c9; --accent: #00f0ff; --accent-dark: #00b8c4; --accent-soft: #0b2a3a; --gold: #fcee0a; --danger: #ff2e63;
+      --bg: #05040d; --paper: #0c0a1c; --panel: #120e28; --line: #2a2160; --line-strong: #00f0ff66;
+      --card: #100c26; --card-locked: #0a081a; --chip-bg: #1b1442; --chip-ink: #7df9ff; --ready-bg: #2a0f3d; --ready-ink: #ff6bf0; --accent-edge: #ff2bd6; --body-ink: #cfeaf5; --on-accent: #04121a;
+      --brand-ink: #00f0ff; --head-muted: #8f7fd0; --step-off: #2a2160; --step-on: #ff2bd6;
+      --font-body: "Share Tech Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-serif: "Rajdhani", "Share Tech Mono", ui-monospace, Consolas, monospace; --font-brand: "Orbitron", "Rajdhani", ui-monospace, Consolas, monospace;
+      --radius: 0px;
+      --bg-image: linear-gradient(#00f0ff12 1px, transparent 1px), linear-gradient(90deg, #00f0ff12 1px, transparent 1px), radial-gradient(60% 50% at 85% 0%, #ff2bd633, transparent), radial-gradient(55% 45% at 5% 100%, #00f0ff2a, transparent);
+      --bg-size: 44px 44px, 44px 44px, auto, auto;
+    }
+    html[data-theme="cyberpunk"] body { letter-spacing: .02em; }
+    html[data-theme="cyberpunk"] body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; background: repeating-linear-gradient(0deg, #00000030 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+    html[data-theme="cyberpunk"] .brand { text-transform: uppercase; letter-spacing: .28em; text-shadow: 2px 0 #ff2bd6, -2px 0 #00f0ff, 0 0 18px #00f0ff88; }
+    html[data-theme="cyberpunk"] main { background: var(--paper); border: 1px solid #00f0ff88; box-shadow: 0 0 0 1px #05040d, 0 0 26px #00f0ff30, inset 0 0 60px #ff2bd612; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+    html[data-theme="cyberpunk"] main::before { content: ""; position: absolute; inset: 6px; border: 1px solid #ff2bd655; pointer-events: none; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+    html[data-theme="cyberpunk"] main h1, html[data-theme="cyberpunk"] main h2, html[data-theme="cyberpunk"] main h3 { text-transform: uppercase; letter-spacing: .12em; color: #e6fbff; }
+    html[data-theme="cyberpunk"] main h1 { text-shadow: 2px 0 #ff2bd6aa, -2px 0 #00f0ffaa; }
+    html[data-theme="cyberpunk"] main h1::after { content: ""; display: block; height: 3px; margin-top: 10px; background: linear-gradient(90deg, #00f0ff, #ff2bd6 60%, transparent); box-shadow: 0 0 10px #00f0ff; }
+    html[data-theme="cyberpunk"] button, html[data-theme="cyberpunk"] input, html[data-theme="cyberpunk"] select, html[data-theme="cyberpunk"] textarea { font-family: var(--font-body); }
+    html[data-theme="cyberpunk"] button:not(.perk-node):not(.period-btn):not(.equipment-tab) { text-transform: uppercase; letter-spacing: .1em; color: #04121a; background: linear-gradient(135deg, #00f0ff, #00b8c4); border: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); box-shadow: 0 0 14px #00f0ff66; }
+    html[data-theme="cyberpunk"] button.secondary { background: transparent; color: #00f0ff; box-shadow: inset 0 0 0 1px #00f0ff; }
+    html[data-theme="cyberpunk"] button.danger { background: linear-gradient(135deg, #ff2e63, #c2123f); color: #fff; }
+    html[data-theme="cyberpunk"] button:not(:disabled):hover { filter: brightness(1.25); }
+    html[data-theme="cyberpunk"] .period-btn, html[data-theme="cyberpunk"] .equipment-tab, html[data-theme="cyberpunk"] .tree-choice-button { background: #120e28; color: #7df9ff; border: 1px solid #00f0ff66; text-transform: uppercase; letter-spacing: .08em; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+    html[data-theme="cyberpunk"] .period-btn[aria-pressed="true"], html[data-theme="cyberpunk"] .equipment-tab[aria-pressed="true"], html[data-theme="cyberpunk"] .tree-choice-button[aria-pressed="true"] { background: #ff2bd6; color: #12001a; border-color: #ff2bd6; box-shadow: 0 0 16px #ff2bd6aa; }
+    html[data-theme="cyberpunk"] input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), html[data-theme="cyberpunk"] select, html[data-theme="cyberpunk"] textarea { background: #07061a; color: #e6fbff; border: 1px solid #00f0ff66; border-radius: 0; }
+    html[data-theme="cyberpunk"] input:focus, html[data-theme="cyberpunk"] select:focus, html[data-theme="cyberpunk"] textarea:focus { outline: 2px solid #ff2bd6; box-shadow: 0 0 12px #ff2bd699; }
+    html[data-theme="cyberpunk"] .perk-node { background: #100c26; color: #cfeaf5; border: 1px solid #00f0ff55; border-left: 4px solid #00f0ff; border-radius: 0; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+    html[data-theme="cyberpunk"] .perk-node .perk-name { color: #00f0ff; text-transform: uppercase; letter-spacing: .06em; }
+    html[data-theme="cyberpunk"] .perk-cost { color: #fcee0a; }
+    html[data-theme="cyberpunk"] .perk-node[aria-disabled="true"] { opacity: .45; border-left-color: #2a2160; }
+    html[data-theme="cyberpunk"] .perk-node[aria-pressed="true"], html[data-theme="cyberpunk"] .perk-node.is-pinned { background: #2a0f3d; border-color: #ff2bd6; border-left-color: #ff2bd6; box-shadow: 0 0 22px #ff2bd677; }
+    html[data-theme="cyberpunk"] .perk-node[aria-pressed="true"] .perk-name { color: #ff6bf0; text-shadow: 0 0 8px #ff2bd6; }
+    html[data-theme="cyberpunk"] .map-route { stroke: #2a2160; stroke-width: 2; }
+    html[data-theme="cyberpunk"] .map-route.is-available { stroke: #00f0ff; filter: drop-shadow(0 0 4px #00f0ff); }
+    html[data-theme="cyberpunk"] .map-route.is-selected { stroke: #ff2bd6; stroke-width: 3; filter: drop-shadow(0 0 6px #ff2bd6); }
+    html[data-theme="cyberpunk"] .shop-card, html[data-theme="cyberpunk"] .owned-card { background: #100c26; border: 1px solid #00f0ff44; border-radius: 0; box-shadow: inset 0 0 24px #00f0ff10; }
+    html[data-theme="cyberpunk"] .cost-pill, html[data-theme="cyberpunk"] .cost { color: #fcee0a; border-color: #fcee0a88; }
+    html[data-theme="cyberpunk"] .stepper li::before { height: 3px; border-radius: 0; }
+    html[data-theme="cyberpunk"] .stepper li.is-current::before { box-shadow: 0 0 10px #ff2bd6; }
+    html[data-theme="cyberpunk"] .stepper li.is-current { color: #ff6bf0; }
+    html[data-theme="cyberpunk"] .confirm-dialog { background: #0c0a1c; color: #e6fbff; border: 1px solid #ff2bd6; box-shadow: 0 0 30px #ff2bd666; border-radius: 0; }
+    html[data-theme="cyberpunk"] .stepper li.is-reachable:not(.is-current) { cursor: pointer; }
+
+    /* ---------- Progress tabs: big, clickable, labelled on phones too ---------- */
+    .stepper li { cursor: url("./assets/cursor-hand.png") 5 0, pointer; padding: 8px 0 3px; transition: color .15s ease; -webkit-tap-highlight-color: transparent; }
+    .stepper li.is-current { cursor: default; }
+    .stepper li:hover:not(.is-current) { color: var(--brand-ink); }
+    .stepper li:hover:not(.is-current)::before { opacity: .95; }
+    .stepper li:focus-visible { outline: 2px solid var(--step-on); outline-offset: 3px; }
+    @media (max-width: 720px) { .stepper li span { display: block; font-size: .56rem; letter-spacing: 0; text-align: center; } .stepper li { padding: 10px 0 4px; } .stepper ol { gap: 4px; } }
+
+    /* ----- Modern: incident file. Concrete, hazard tape, ink black, signal orange ----- */
+    html[data-theme="modern"] {
+      --ink: #14171a; --muted: #56616b; --accent: #14171a; --accent-dark: #2d343a; --accent-soft: #fde8df; --gold: #ff4d1a; --danger: #d4202a;
+      --bg: #d5d9dc; --paper: #f8f9f9; --panel: #eceeef; --line: #d3d7da; --line-strong: #96a0a8;
+      --card: #ffffff; --card-locked: #e7eaec; --chip-bg: #dfe3e6; --chip-ink: #38414a; --ready-bg: #ffe0a8; --ready-ink: #5e4200; --accent-edge: #ffb391; --body-ink: #2a3036; --on-accent: #ffffff;
+      --brand-ink: #14171a; --head-muted: #56616b; --step-off: #96a0a8; --step-on: #ff4d1a;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-brand: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --radius: 3px;
+      --bg-image: linear-gradient(#14171a0b 1px, transparent 1px), linear-gradient(90deg, #14171a0b 1px, transparent 1px), linear-gradient(#cdd2d6, #dfe2e5);
+      --bg-size: 32px 32px, 32px 32px, auto;
+    }
+    html[data-theme="modern"] .brand { font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+    html[data-theme="modern"] .app-title, html[data-theme="modern"] .stepper li, html[data-theme="modern"] .perk-status, html[data-theme="modern"] .allocation-total, html[data-theme="modern"] legend, html[data-theme="modern"] .inventory-source, html[data-theme="modern"] .perk-cost, html[data-theme="modern"] .chip, html[data-theme="modern"] .cost, html[data-theme="modern"] .cost-pill, html[data-theme="modern"] .final-skill-header, html[data-theme="modern"] .reference-list dt { font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    html[data-theme="modern"] .stepper li { font-size: .66rem; letter-spacing: .08em; }
+    html[data-theme="modern"] .stepper li::before { height: 4px; border-radius: 0; }
+    html[data-theme="modern"] main { padding-top: calc(clamp(22px, 4vw, 40px) + 12px); background: var(--paper); border: 1px solid #14171a; border-radius: 3px; box-shadow: 7px 7px 0 #14171a24; }
+    html[data-theme="modern"] main::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 12px; border-radius: 3px 3px 0 0; background: repeating-linear-gradient(-45deg, #ffb400 0 11px, #14171a 11px 22px); pointer-events: none; }
+    html[data-theme="modern"] main h1 { font-size: clamp(2rem, 5.4vw, 2.8rem); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: .03em; }
+    html[data-theme="modern"] main h1::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 12px; background: #ff4d1a; }
+    html[data-theme="modern"] main h2 { padding-left: 10px; border-left: 4px solid #ff4d1a; font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+    html[data-theme="modern"] main h3 { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    html[data-theme="modern"] .intro, html[data-theme="modern"] .category-description { color: #56616b; }
+    html[data-theme="modern"] label { font-weight: 600; }
+    html[data-theme="modern"] legend { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #14171a; }
+    html[data-theme="modern"] button { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-radius: 2px; }
+    html[data-theme="modern"] button.secondary, html[data-theme="modern"] .back-button, html[data-theme="modern"] #print-button { font-size: 1rem; }
+    html[data-theme="modern"] input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), html[data-theme="modern"] select, html[data-theme="modern"] textarea { border-color: #96a0a8; border-radius: 2px; }
+    html[data-theme="modern"] input:focus-visible, html[data-theme="modern"] select:focus-visible, html[data-theme="modern"] textarea:focus-visible { border-color: #ff4d1a; box-shadow: 0 0 0 3px #ff4d1a33; }
+    html[data-theme="modern"] fieldset, html[data-theme="modern"] #account-panel, html[data-theme="modern"] .period-picker, html[data-theme="modern"] .saved-card, html[data-theme="modern"] .shop-card, html[data-theme="modern"] .owned-card, html[data-theme="modern"] .inventory-card, html[data-theme="modern"] .equipment-reference, html[data-theme="modern"] #custom-perk-editor, html[data-theme="modern"] #final-perk-list, html[data-theme="modern"] .choice span, html[data-theme="modern"] .time-period-picker { border-radius: 2px; }
+    html[data-theme="modern"] .period-picker, html[data-theme="modern"] fieldset { border-color: #14171a33; border-left: 4px solid #14171a; }
+    html[data-theme="modern"] .choice input:checked + span { border-color: #14171a; background: #14171a; color: #fff; box-shadow: none; }
+    html[data-theme="modern"] .period-btn, html[data-theme="modern"] .tree-choice-button, html[data-theme="modern"] .equipment-tab { border-radius: 2px; border-color: #96a0a8; color: #14171a; font-family: var(--font-serif); font-size: .98rem; letter-spacing: .08em; text-transform: uppercase; }
+    html[data-theme="modern"] .period-btn[aria-pressed="true"], html[data-theme="modern"] .tree-choice-button[aria-pressed="true"], html[data-theme="modern"] .equipment-tab[aria-pressed="true"] { background: #14171a; color: #fff; border-color: #14171a; box-shadow: inset 0 -4px 0 #ff4d1a; }
+    html[data-theme="modern"] .perk-status, html[data-theme="modern"] .allocation-total { border: 1px solid #14171a; border-left: 6px solid #ff4d1a; border-radius: 2px; background: #fff; color: #14171a; font-size: .82rem; font-weight: 600; text-align: left; box-shadow: 4px 4px 0 #14171a1a; }
+    html[data-theme="modern"] .perk-node { border: 1px solid #14171a40; border-left: 5px solid #96a0a8; border-radius: 2px; background: #fff; box-shadow: none; }
+    html[data-theme="modern"] .perk-node .perk-name { font-size: 1.06rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    html[data-theme="modern"] .perk-cost { color: #c63608; font-size: .7rem; letter-spacing: .06em; }
+    html[data-theme="modern"] .perk-node::after { border-radius: 2px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    html[data-theme="modern"] .perk-node[aria-disabled="false"] { border-color: #14171a66; border-left-color: #ff4d1a; }
+    html[data-theme="modern"] .perk-node[aria-disabled="false"]:hover { box-shadow: 5px 5px 0 #14171a1f; }
+    html[data-theme="modern"] .perk-node[aria-pressed="true"], html[data-theme="modern"] .perk-node.is-pinned { border-color: #14171a; border-left-color: #14171a; background: #fde8df; box-shadow: 5px 5px 0 #14171a26; }
+    html[data-theme="modern"] .perk-node[aria-pressed="true"] .perk-name { color: #14171a; }
+    html[data-theme="modern"] .map-route { stroke: #96a0a8; stroke-width: 2.5; }
+    html[data-theme="modern"] .map-route.is-available { stroke: #ff4d1a; stroke-dasharray: 7 6; }
+    html[data-theme="modern"] .map-route.is-selected { stroke: #14171a; stroke-width: 3.5; }
+    html[data-theme="modern"] .final-skill-header, html[data-theme="modern"] .inventory-source { letter-spacing: .08em; }
+    html[data-theme="modern"] .derived-row strong, html[data-theme="modern"] .qty { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    html[data-theme="modern"] .confirm-dialog { border-radius: 2px; border: 1px solid #14171a; box-shadow: 7px 7px 0 #14171a33; }
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="vein-wobble" filterUnits="userSpaceOnUse" x="-200" y="-200" width="4000" height="6000"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -696,6 +857,7 @@
         <h2 id="account-heading">Character files</h2>
         <p class="intro">Characters are saved in this browser. Export a character file to back it up or share it, then import that file on another device.</p>
         <button id="import-character-button" type="button">Import character file</button>
+        <button id="new-character-button" class="secondary" type="button" hidden>Start a new character</button>
         <input id="character-import-file" type="file" accept=".json,application/json" hidden>
         <p id="file-transfer-status" class="intro" role="status" aria-live="polite"></p>
       </section>
@@ -720,7 +882,7 @@
     <section id="skills-screen" hidden>
       <button class="back-button" type="button" data-back="stats-screen" aria-label="Back to major stats">←</button>
       <h1>Distribute Skill Points</h1>
-      <p class="intro">Each skill starts at its category value and cannot go below it or exceed 80. Distribute 125 + your full Knowledge value in bonus points across your skills. Whatever you do not spend on skills is kept automatically as your reserve for perks and equipment. Enter whole numbers only.</p>
+      <p class="intro">Each skill starts at its category value and cannot go below it or exceed 80. Distribute 150 + your full Knowledge value in bonus points across your skills. Whatever you do not spend on skills is kept automatically as your reserve for perks and equipment. Enter whole numbers only.</p>
       <form id="skills-form">
         <div id="skill-groups"></div>
         <div class="skill-row reserve-row"><label for="reserve-points">Reserve for perks and equipment (automatic)</label><input id="reserve-points" type="number" min="0" step="1" value="0" readonly tabindex="-1" aria-readonly="true"></div>
@@ -828,7 +990,7 @@
         </div>
         <div class="perk-level">
           <button class="perk-node perk-final-leaf" type="button" data-perk="perseus" aria-pressed="false">
-            <span class="perk-name">Perseus</span><span class="perk-description">Add 1d6 to all throw damage.</span><span class="perk-cost">Cost: 10 points</span>
+            <span class="perk-name">Perseus</span><span class="perk-description">Add 1d6 to all throw damage.</span><span class="perk-cost">Cost: 5 points</span>
           </button>
         </div>
       </div>
@@ -857,20 +1019,20 @@
                   <span class="perk-name">Booth</span><span class="perk-description">You have a silencer for your pistol.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="duck-for-cover" aria-pressed="false">
-                  <span class="perk-name">Duck for cover</span><span class="perk-description">You can fire a weapon and hide in the same turn in combat.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Duck for cover</span><span class="perk-description">You can fire a weapon and hide in the same turn in combat.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="cover-mastery" aria-pressed="false">
-                  <span class="perk-name">Cover Mastery</span><span class="perk-description">While hidden, you can apply poison to a shot. It deals an extra 1d4 damage each round until combat ends.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Cover Mastery</span><span class="perk-description">While hidden, you can apply poison to a shot. It deals an extra 1d4 damage each round until combat ends.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
               </div>
               <div class="perk-level">
                 <button class="perk-node" type="button" data-perk="oswald" aria-pressed="false">
-                  <span class="perk-name">Oswald</span><span class="perk-description">You have a silencer for a sniper rifle with a -5 to head shots.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Oswald</span><span class="perk-description">You have a silencer for a sniper rifle with a -5 to head shots.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
               </div>
               <div class="perk-level">
                 <button class="perk-node" type="button" data-perk="sniper-mastery" aria-pressed="false">
-                  <span class="perk-name">Sniper Mastery</span><span class="perk-description">Roll a stress die. If you make a sniper-rifle head shot, it deals an extra 1d12 damage.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Sniper Mastery</span><span class="perk-description">Roll a stress die. If you make a sniper-rifle head shot, it deals an extra 1d12 damage.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
               </div>
             </div>
@@ -885,10 +1047,10 @@
                   <span class="perk-name">Spray and pray</span><span class="perk-description">You have the training to use an SMG.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="quick-aim" aria-pressed="false">
-                  <span class="perk-name">Quick aim</span><span class="perk-description">On a firearm with multiple shots per round you can switch targets between shots.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Quick aim</span><span class="perk-description">On a firearm with multiple shots per round you can switch targets between shots.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="smg-mastery" aria-pressed="false">
-                  <span class="perk-name">SMG Mastery</span><span class="perk-description">If you miss one SMG shot, roll a stress die and roll each bullet separately to see if it hits.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">SMG Mastery</span><span class="perk-description">If you miss one SMG shot, roll a stress die and roll each bullet separately to see if it hits.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
               </div>
               <div class="perk-lane">
@@ -896,10 +1058,10 @@
                   <span class="perk-name">Higher Caliber</span><span class="perk-description">You have the training to use a shotgun.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="shotgun-specialist" aria-pressed="false">
-                  <span class="perk-name">Shotgun specialist</span><span class="perk-description">If there is more than one enemy within five feet of another while using a shotgun, you may inflict the damage to all enemies within that radius.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Shotgun specialist</span><span class="perk-description">If there is more than one enemy within five feet of another while using a shotgun, you may inflict the damage to all enemies within that radius.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
                 <button class="perk-node" type="button" data-perk="shotgun-mastery" aria-pressed="false">
-                  <span class="perk-name">Shotgun Mastery</span><span class="perk-description">Your shotgun deals +1d6 damage when used within melee range.</span><span class="perk-cost">Cost: 10 points</span>
+                  <span class="perk-name">Shotgun Mastery</span><span class="perk-description">Your shotgun deals +1d6 damage when used within melee range.</span><span class="perk-cost">Cost: 5 points</span>
                 </button>
               </div>
             </div>
@@ -969,7 +1131,7 @@
               <span class="perk-name">Secondary Weapon Attachment</span><span class="perk-description">You can attach a secondary weapon to your gun: a grenade launcher, melee weapon attachment, non-lethal secondary, or under-barrel shotgun. You gain any benefits of these secondaries, and you can roll two stress dice to attack with it.</span><span class="perk-cost">Cost: 5 points</span>
             </button>
             <button class="perk-node" type="button" data-perk="on-the-fly" aria-pressed="false">
-              <span class="perk-name">On the Fly</span><span class="perk-description">You can swap out any of these things on your turn.</span><span class="perk-cost">Cost: 10 points</span>
+              <span class="perk-name">On the Fly</span><span class="perk-description">You can swap out any of these things on your turn.</span><span class="perk-cost">Cost: 5 points</span>
             </button>
           </div>
         </div>
@@ -1048,7 +1210,7 @@
         </div>
         <div class="perk-level">
           <button class="perk-node perk-final-leaf" type="button" data-perk="reactive-grapple" aria-pressed="false">
-            <span class="perk-name">Reactive grapple</span><span class="perk-description">After taking Grapple and Riposte, you can use Riposte to grapple as a reaction rather than using one of the other options.</span><span class="perk-cost">Cost: 10 points</span>
+            <span class="perk-name">Reactive grapple</span><span class="perk-description">After taking Grapple and Riposte, you can use Riposte to grapple as a reaction rather than using one of the other options.</span><span class="perk-cost">Cost: 5 points</span>
           </button>
         </div>
       </div>
@@ -1186,6 +1348,20 @@
         <div id="equipment-tabs" class="equipment-tabs" role="group" aria-label="Armory categories"></div>
         <div id="equipment-shop" class="equipment-shop"></div>
       </section>
+      <details class="equipment-reference custom-item-box">
+        <summary>Create a custom item or weapon</summary>
+        <form id="custom-item-form" class="custom-item-form">
+          <label>Name<input name="name" type="text" required maxlength="60"></label>
+          <label>Type<select name="category">
+            <option value="sharps">Sword / sharp</option><option value="blunts">Blunt</option><option value="guns">Gun</option>
+            <option value="armor">Armor / wearable</option><option value="gear">Equipment</option></select></label>
+          <label>Damage (weapons, e.g. 1d8)<input name="damage" type="text" maxlength="20"></label>
+          <label>Point cost<input name="cost" type="number" min="0" step="1" value="5" required></label>
+          <label>Tags (comma separated)<input name="tags" type="text" maxlength="80"></label>
+          <label class="wide">Description<textarea name="description" rows="2" maxlength="300"></textarea></label>
+          <button type="submit">Add to armory</button>
+        </form>
+      </details>
       <details class="equipment-reference">
         <summary>Quality and tag reference</summary>
         <div id="equipment-reference-body"></div>
@@ -1203,9 +1379,8 @@
       <p id="final-error" class="error" role="alert"></p>
       <button id="save-character-button" type="button" disabled>Save Character</button>
       <p id="save-status" role="status" aria-live="polite"></p>
-      <button id="print-button" type="button" disabled>Print / Save as PDF</button>
-      <button id="print-safari-button" type="button" disabled>Print on iPhone / iPad (Safari)</button>
-      <p class="print-note">Safari button: opens a page-by-page preview with the border on every sheet, then prints from there. On iPhone you can also pinch outward on the print preview to save it as a PDF.</p>
+      <button id="print-button" type="button" disabled>Print</button>
+      <p class="print-note">Opens a page-by-page preview with the border on every sheet, then prints from there. On iPhone you can also pinch outward on the print preview to save it as a PDF.</p>
     </section>
   </main>
   
@@ -1289,23 +1464,23 @@
       knockback: { cost: 5, requires: ['reflexive-throw'] },
       'sharpest-tool': { cost: 5, requires: ['thrower'] },
       'precise-throw': { cost: 5, requires: ['sharpest-tool'] },
-      perseus: { cost: 10, requires: ['knockback', 'precise-throw'] },
+      perseus: { cost: 5, requires: ['knockback', 'precise-throw'] },
       'second-amendment': { cost: 5, requires: [] },
       precise: { cost: 5, requires: ['second-amendment'] },
       'sure-shot': { cost: 5, requires: ['precise'] },
       'highest-caliber': { cost: 5, requires: ['sure-shot'] },
       'forty-seven': { cost: 5, requires: ['precise'] },
-      oswald: { cost: 10, requires: ['forty-seven', 'highest-caliber'] },
-      'duck-for-cover': { cost: 10, requires: ['forty-seven'] },
+      oswald: { cost: 5, requires: ['forty-seven', 'highest-caliber'] },
+      'duck-for-cover': { cost: 5, requires: ['forty-seven'] },
       'quick-reload': { cost: 5, requires: ['second-amendment'] },
       'spray-and-pray': { cost: 5, requires: ['quick-reload'] },
-      'quick-aim': { cost: 10, requires: ['spray-and-pray'] },
+      'quick-aim': { cost: 5, requires: ['spray-and-pray'] },
       'higher-caliber': { cost: 5, requires: ['quick-reload'] },
-      'shotgun-specialist': { cost: 10, requires: ['higher-caliber'] },
-      'shotgun-mastery': { cost: 10, requires: ['shotgun-specialist'] },
-      'cover-mastery': { cost: 10, requires: ['duck-for-cover'] },
-      'smg-mastery': { cost: 10, requires: ['quick-aim'] },
-      'sniper-mastery': { cost: 10, requires: ['oswald'] },
+      'shotgun-specialist': { cost: 5, requires: ['higher-caliber'] },
+      'shotgun-mastery': { cost: 5, requires: ['shotgun-specialist'] },
+      'cover-mastery': { cost: 5, requires: ['duck-for-cover'] },
+      'smg-mastery': { cost: 5, requires: ['quick-aim'] },
+      'sniper-mastery': { cost: 5, requires: ['oswald'] },
       archer: { cost: 5, requires: [] },
       'mediterranean-draw': { cost: 5, requires: ['archer'] },
       'three-finger-draw': { cost: 5, requires: ['mediterranean-draw'] },
@@ -1321,7 +1496,7 @@
       gunsmith: { cost: 5, requires: ['craftsman'] },
       'advanced-gunsmith': { cost: 5, requires: ['gunsmith'] },
       'secondary-weapon-attachment': { cost: 5, requires: ['advanced-gunsmith'] },
-      'on-the-fly': { cost: 10, requires: ['secondary-weapon-attachment'] },
+      'on-the-fly': { cost: 5, requires: ['secondary-weapon-attachment'] },
       acrobat: { cost: 5, requires: [] },
       'graceful-movement': { cost: 5, requires: ['acrobat'] },
       'artful-dodge': { cost: 5, requires: ['graceful-movement'] },
@@ -1339,7 +1514,7 @@
       'dirt-in-the-eyes': { cost: 5, requires: ['swordsman'] },
       'offhand-knife': { cost: 5, requires: ['dirt-in-the-eyes'] },
       'sword-grapple': { cost: 5, requires: ['offhand-knife'] },
-      'reactive-grapple': { cost: 10, requires: ['sword-grapple', 'riposte'] },
+      'reactive-grapple': { cost: 5, requires: ['sword-grapple', 'riposte'] },
       chef: { cost: 5, requires: [] },
       'spicy-dish': { cost: 5, requires: ['chef'] },
       'energising-dish': { cost: 5, requires: ['spicy-dish'] },
@@ -1508,6 +1683,7 @@
     function entryCostAt(entry, qualityId) {
       const item = catalogById[entry.itemId];
       if (!item) return 0;
+      if (Number.isFinite(entry.costOverride)) return entry.costOverride;
       let cost = qualityCost(item, qualityId);
       if (item.category === 'gear' && gearEntries().slice(0, FREE_GEAR_PICKS).includes(entry)) cost = Math.max(0, cost - item.cost);
       return cost;
@@ -1562,6 +1738,70 @@
         body.append(h('h3', '', 'Equipment quality'), qualities, h('h3', '', 'Traits (Good and better)'), traits, h('h3', '', 'Tags'), tags);
       }
     }
+    // ---------- Themed confirm dialog (used for cost overrides) ----------
+    function confirmDialog(title, message, confirmLabel) {
+      return new Promise((resolve) => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'confirm-dialog';
+        const heading = h('h3', '', title);
+        const body = h('p', '', message);
+        const row = h('div', 'confirm-actions');
+        const cancel = h('button', 'secondary', 'Cancel'); cancel.type = 'button';
+        const ok = h('button', 'danger', confirmLabel || 'Yes, override'); ok.type = 'button';
+        row.append(cancel, ok);
+        dialog.append(heading, body, row);
+        document.body.append(dialog);
+        const done = (value) => { dialog.close(); dialog.remove(); resolve(value); };
+        cancel.addEventListener('click', () => done(false));
+        ok.addEventListener('click', () => done(true));
+        dialog.addEventListener('cancel', (event) => { event.preventDefault(); done(false); });
+        dialog.showModal();
+        cancel.focus();
+      });
+    }
+    async function overrideEntryCost(entry) {
+      const item = catalogById[entry.itemId];
+      const current = entryCostAt(entry, entry.quality);
+      const raw = window.prompt(`New point cost for ${item.name} (currently ${current}):`, String(current));
+      if (raw === null) return;
+      const value = Math.round(Number(raw));
+      if (!Number.isFinite(value) || value < 0 || raw.trim() === '') { window.alert('Enter a whole number of points, 0 or more.'); return; }
+      const sure = await confirmDialog('Override equipment cost?', `Prices are set by the rules. Are you sure you want to change ${item.name} from ${current} to ${value} point${value === 1 ? '' : 's'}? Only do this if your DM agreed.`);
+      if (!sure) return;
+      entry.costOverride = value;
+      renderEquipment();
+    }
+    // ---------- Custom items / weapons ----------
+    const customItems = [];
+    function registerCustomItem(item) {
+      if (catalogById[item.id]) return catalogById[item.id];
+      equipmentCatalog.push(item);
+      catalogById[item.id] = item;
+      return item;
+    }
+    function addCustomItemFromForm(form) {
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      if (!name) return;
+      const category = String(data.get('category'));
+      const isWeapon = ['sharps', 'blunts', 'guns'].includes(category);
+      const item = {
+        id: `custom-item-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        category, name, custom: true,
+        description: String(data.get('description') || '').trim() || 'Custom item.',
+        cost: Math.max(0, Math.round(Number(data.get('cost')) || 0)),
+        tags: String(data.get('tags') || '').split(',').map((t) => t.trim()).filter(Boolean)
+      };
+      const damage = String(data.get('damage') || '').trim();
+      if (damage) item.damage = damage;
+      if (isWeapon) item.weapon = true;
+      if (category === 'guns') item.firearm = true;
+      customItems.push({ ...item });
+      registerCustomItem(item);
+      activeEquipmentCategory = category;
+      form.reset();
+      renderEquipment();
+    }
     function renderOwnedEquipment(remaining) {
       const list = document.getElementById('equipment-owned');
       list.replaceChildren();
@@ -1576,7 +1816,7 @@
         const head = h('div', 'owned-head');
         const title = h('div');
         title.append(h('h3', '', item.name), h('p', 'inventory-source', equipmentCategories.find((c) => c.id === item.category)?.label || ''));
-        head.append(title, h('span', 'cost-pill', costText(entryCost(entry))));
+        head.append(title, h('span', 'cost-pill', costText(entryCost(entry)) + (Number.isFinite(entry.costOverride) ? ' (custom)' : '')));
         card.append(head);
         if (item.tags?.length) card.append(chipRow(item.tags));
         if (item.damage) card.append(h('p', 'inventory-weapon-stats', `Damage: ${item.damage}`));
@@ -1654,6 +1894,16 @@
               card.append(note);
             }
           });
+        }
+        const costBtn = h('button', 'secondary', 'Override cost');
+        costBtn.type = 'button';
+        costBtn.addEventListener('click', () => overrideEntryCost(entry));
+        actions.append(costBtn);
+        if (Number.isFinite(entry.costOverride)) {
+          const reset = h('button', 'secondary', 'Reset cost');
+          reset.type = 'button';
+          reset.addEventListener('click', () => { delete entry.costOverride; renderEquipment(); });
+          actions.append(reset);
         }
         const remove = h('button', 'danger', 'Remove');
         remove.type = 'button';
@@ -1850,6 +2100,7 @@
           const box = button.getBoundingClientRect();
           return { x: box.left - rect.left + box.width / 2, top: box.top - rect.top, bottom: box.bottom - rect.top };
         };
+        const constel = ['fantasy', 'age-of-exploration'].includes(document.documentElement.dataset.theme);
         nodes.forEach((child, childId) => {
           const definition = perkDefinitions[childId] || {};
           const parentIds = [...new Set([...(definition.requires || []), ...(definition.requiresAny || []).flat()])];
@@ -1858,18 +2109,19 @@
           const canAcquire = !selected && perkRequirementsMet(childId) && definition.cost <= remaining;
           parentIds.forEach((parentId) => {
             const parent = nodes.get(parentId);
-            if (!parent || !selectedPerks.has(parentId) || (!selected && !canAcquire)) return;
+            if (!parent) return;
+            if (!constel && (!selectedPerks.has(parentId) || (!selected && !canAcquire))) return;
             const from = anchor(parent), to = anchor(child);
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             const middleY = (from.bottom + to.top) / 2;
             const theme = document.documentElement.dataset.theme;
             let d;
-            if (theme === 'age-of-exploration') d = 'M ' + from.x + ' ' + from.bottom + ' L ' + to.x + ' ' + to.top; // constellation: straight lines between stars
+            if (constel) d = 'M ' + from.x + ' ' + from.bottom + ' L ' + to.x + ' ' + to.top; // constellation: straight lines between stars
             else if (theme === 'greco-roman') d = 'M ' + from.x + ' ' + from.bottom + ' C ' + from.x + ' ' + middleY + ', ' + to.x + ' ' + middleY + ', ' + to.x + ' ' + to.top; // marble vein
             else d = 'M ' + from.x + ' ' + from.bottom + ' L ' + from.x + ' ' + middleY + ' L ' + to.x + ' ' + middleY + ' L ' + to.x + ' ' + to.top;
             line.setAttribute('d', d);
-            line.setAttribute('class', selected ? 'map-route is-selected' : 'map-route is-available'); svg.append(line);
-            if (theme === 'age-of-exploration') {
+            line.setAttribute('class', selected ? 'map-route is-selected' : (!constel || (selectedPerks.has(parentId) && canAcquire)) ? 'map-route is-available' : 'map-route is-dim'); svg.append(line);
+            if (false) {
               [[from.x, from.bottom], [to.x, to.top]].forEach(([cx, cy]) => {
                 const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 star.setAttribute('cx', cx); star.setAttribute('cy', cy); star.setAttribute('r', selected ? 3.2 : 2.4);
@@ -1878,6 +2130,28 @@
             }
           });
         });
+        if (constel) drawConstellationStars(tree, svg, rect, nodes);
+      });
+    }
+    const constellationNames = { bludgeon: 'Ursa Major', throw: 'Sagittarius', firearm: 'Orion', archer: 'Sagittarius', craft: 'Lyra', acrobatics: 'Cygnus', sword: 'Orion', cook: 'Taurus', vehicle: 'Auriga', doctor: 'Aquarius', reaction: 'Gemini', custom: 'Draco' };
+    function drawConstellationStars(tree, svg, rect, nodes) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const make = (tag, attrs) => { const el = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
+      const key = Object.keys(constellationNames).find((name) => tree.id.startsWith(name));
+      if (key) { const label = make('text', { x: 12, y: 16, class: 'con-label' }); label.textContent = constellationNames[key]; svg.append(label); }
+      nodes.forEach((button, id) => {
+        const box = button.getBoundingClientRect();
+        const x = box.left - rect.left + box.width / 2, y = box.top - rect.top;
+        const definition = perkDefinitions[id] || {};
+        const isRoot = !(definition.requires || []).length && !(definition.requiresAny || []).length;
+        const lit = selectedPerks.has(id);
+        const R = (isRoot ? 11 : 8) * (lit ? 1.25 : 1), r = R * 0.2;
+        const group = make('g', { class: 'con-star' + (lit ? ' is-lit' : '') + (button.getAttribute('aria-disabled') === 'false' ? ' is-ready' : '') });
+        group.append(make('circle', { cx: x, cy: y, r: R * 2.3, class: 'con-glow' }));
+        const pts = [[0, -R], [r, -r], [R, 0], [r, r], [0, R], [-r, r], [-R, 0], [-r, -r]];
+        group.append(make('path', { d: 'M' + pts.map(([a, b]) => (x + a).toFixed(1) + ' ' + (y + b).toFixed(1)).join(' L') + 'Z', class: 'con-spike' }));
+        group.append(make('circle', { cx: x, cy: y, r: lit ? 2.6 : 1.8, class: 'con-core' }));
+        svg.append(group);
       });
     }
     const perkTreeChoices = [
@@ -1906,7 +2180,7 @@
       { id: 'fantasy', label: 'Fantasy', theme: 'fantasy' }, { id: 'greco-roman', label: 'Greco-Roman', theme: 'greco-roman' },
       { id: 'medieval', label: 'Medieval', theme: 'medieval' }, { id: 'age-of-exploration', label: 'Age of Exploration', theme: 'age-of-exploration' },
       { id: 'early-american', label: 'Early American', theme: 'early-american' },
-      { id: 'modern', label: 'Modern', theme: 'classic' }, { id: 'sci-fi', label: 'Sci-fi', theme: 'classic' }
+      { id: 'modern', label: 'Modern', theme: 'modern' }, { id: 'sci-fi', label: 'Sci-fi', theme: 'cyberpunk' }
     ];
     let activeTimePeriod = timePeriods[0];
     let activePerkTreeIndex = 0;
@@ -1950,6 +2224,7 @@
       const visibleTrees = availablePerkTreeIndices();
       if (!visibleTrees.includes(activePerkTreeIndex)) activePerkTreeIndex = visibleTrees[0];
       choosePerkTree(activePerkTreeIndex);
+      requestAnimationFrame(() => { if (typeof drawAllPerkBranches === 'function') drawAllPerkBranches(); });
     }
     document.querySelectorAll('.period-btn[data-period]').forEach((button) => button.addEventListener('click', () => {
       customPeriodEditor.hidden = true;
@@ -2213,20 +2488,35 @@
     const initialStatSelects = addStatSelects(statsFields, 'stat');
     const finalStatSelects = [];
 
-    function budgetFor(values) { return 125 + (Number(values.knowledge) || 0); }
+    function budgetFor(values) { return 150 + (Number(values.knowledge) || 0); }
     function bonusOf(input) { return input.value === '' ? 0 : Math.max(0, Number(input.value) - Number(input.min || 0)); }
     // The reserve is automatic: whatever is left after the skill bonuses are spent.
-    function clampAllocation(inputs, reserve, budget) {
-      inputs.forEach((input) => {
-        const otherSpent = inputs.filter((other) => other !== input).reduce((sum, other) => sum + bonusOf(other), 0);
-        const available = Math.max(0, budget - otherSpent);
-        const maxValue = Math.min(80, Number(input.min || 0) + available);
-        input.max = String(maxValue);
-        if (input.value !== '' && Number(input.value) > maxValue) input.value = String(maxValue);
-      });
-      const skillSpent = inputs.reduce((sum, input) => sum + bonusOf(input), 0);
+    function skillsSpent(inputs, except) { return inputs.filter((other) => other !== except).reduce((sum, other) => sum + bonusOf(other), 0); }
+    // Only the field being edited can be capped by the budget. Every other skill stays exactly as it was.
+    // With no field being edited (opening a page, changing a stat or a perk), any excess is trimmed from the last skills first.
+    function clampAllocation(inputs, reserve, budget, active) {
+      let capped = null;
+      if (active && inputs.includes(active)) {
+        const maxValue = Math.min(80, Number(active.min || 0) + Math.max(0, budget - skillsSpent(inputs, active)));
+        if (active.value !== '' && Number(active.value) > maxValue) { capped = { input: active, wanted: Number(active.value), max: maxValue }; active.value = String(maxValue); }
+      } else {
+        let spent = skillsSpent(inputs);
+        for (let i = inputs.length - 1; i >= 0 && spent > budget; i -= 1) {
+          const removable = Math.min(spent - budget, bonusOf(inputs[i]));
+          if (removable > 0) { inputs[i].value = String(Number(inputs[i].value) - removable); spent -= removable; }
+        }
+      }
+      inputs.forEach((input) => { input.max = String(Math.min(80, Number(input.min || 0) + Math.max(0, budget - skillsSpent(inputs, input)))); });
+      const skillSpent = skillsSpent(inputs);
       reserve.value = String(Math.max(0, budget - skillSpent));
-      return { skillSpent, reserveSpent: Number(reserve.value) || 0, total: skillSpent + (Number(reserve.value) || 0) };
+      return { skillSpent, reserveSpent: Number(reserve.value) || 0, total: skillSpent + (Number(reserve.value) || 0), capped };
+    }
+    function showCappedNotice(totals) {
+      if (!totals.capped) return;
+      const { input, wanted, max } = totals.capped;
+      const error = document.getElementById(`error-${input.id}`);
+      error.textContent = `Not enough points left for ${wanted}. Capped at ${max}; your other skills did not change.`;
+      input.setAttribute('aria-invalid', 'false');
     }
 
     function makeSkillInput(skill, category, value, prefix) {
@@ -2265,8 +2555,8 @@
       error.setAttribute('aria-live', 'polite');
       row.append(error);
       input.setAttribute('aria-describedby', error.id);
-      input.addEventListener('input', () => prefix === 'final' ? updateFinalPage() : updateSkills());
-      input.addEventListener('change', () => prefix === 'final' ? updateFinalPage() : updateSkills());
+      input.addEventListener('input', () => prefix === 'final' ? updateFinalPage(input) : updateSkills(input));
+      input.addEventListener('change', () => prefix === 'final' ? updateFinalPage(input) : updateSkills(input));
       return input;
     }
 
@@ -2294,9 +2584,10 @@
       });
     }
 
-    function updateSkills() {
+    function updateSkills(active) {
+      if (active instanceof HTMLElement) finalReady = false; // a skill was edited: the Final page must rebuild from it
       const budget = budgetFor(stats);
-      const totals = clampAllocation(skillInputs, reserveInput, budget);
+      const totals = clampAllocation(skillInputs, reserveInput, budget, active instanceof HTMLElement ? active : null);
       skillInputs.forEach((input) => {
         const error = document.getElementById(`error-${input.id}`);
         let message = '';
@@ -2305,6 +2596,7 @@
         error.textContent = message;
         input.setAttribute('aria-invalid', message ? 'true' : 'false');
       });
+      showCappedNotice(totals);
       document.getElementById('allocation-total').textContent = `Skills: ${totals.skillSpent} points · Reserve for perks and equipment: ${totals.reserveSpent} points · Total: ${budget}`;
       document.getElementById('skills-continue').disabled = totals.total !== budget || !skillInputs.every((input) => input.value !== '' && input.checkValidity()) || !reserveInput.checkValidity();
     }
@@ -2313,12 +2605,17 @@
     reserveInput.addEventListener('input', updateSkills);
     reserveInput.addEventListener('change', updateSkills);
 
+    let lastBuiltName = '';
     document.getElementById('character-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      // Starting a new character must not reuse the prior character's final form or save id.
-      activeSaveId = null;
+      // The same character coming back to this page keeps its skills, perks and gear.
+      // Editing details never creates a second save: the same character keeps its save id. Use "Start a new character" for a fresh one.
+      const nameNow = document.getElementById('name').value.trim();
+      const sameCharacter = skillInputs.length > 0;
+      if (!sameCharacter) { activeSaveId = null; selectedPerks = new Set(); equipment = []; skillInputs = []; inventoryChoices = {}; }
       finalReady = false;
-      selectedPerks = new Set();
+      lastBuiltName = nameNow;
+      document.getElementById('new-character-button').hidden = false;
       document.getElementById('character-screen').hidden = true;
       document.getElementById('stats-screen').hidden = false;
       const difficulty = new FormData(event.currentTarget).get('difficulty');
@@ -2338,7 +2635,11 @@
       event.preventDefault();
       initialStatSelects.forEach((select) => { stats[select.name] = Number(select.value); });
       reserveInput.value = '0';
+      const priorBonuses = Object.fromEntries(skillInputs.map((input) => [input.name, bonusOf(input)]));
       buildSkills();
+      // Re-opening Stats and continuing keeps the skill points you already placed (relative to the new stat values).
+      skillInputs.forEach((input) => { const bonus = priorBonuses[input.name] || 0; if (bonus) input.value = String(Math.min(80, Number(input.min) + bonus)); });
+      finalReady = false;
       document.getElementById('stats-screen').hidden = true;
       document.getElementById('skills-screen').hidden = false;
       updateSkills();
@@ -2353,9 +2654,11 @@
     });
 
     let finalReady = false;
+    let finalLastStats = null;
     let finalPerkPointSnapshot = 0;
     function buildFinalPage() {
       if (finalReady) return;
+      finalLastStats = null;
       const form = document.getElementById('final-form');
       form.replaceChildren();
       finalStatSelects.length = 0;
@@ -2373,7 +2676,7 @@
         input.value = value || '';
         input.required = true;
         if (type === 'number') { input.min = '0'; input.step = '1'; }
-        input.addEventListener('input', updateFinalPage);
+        input.addEventListener('input', () => { const source = document.getElementById(id.replace('final-', '')); if (source) source.value = input.value; updateFinalPage(); });
         wrap.append(label, input);
         form.append(wrap);
       });
@@ -2383,6 +2686,7 @@
       legend.textContent = 'Major stats';
       statWrap.append(legend);
       finalStatSelects.push(...addStatSelects(statWrap, 'final-stat', stats));
+      finalStatSelects.forEach((select) => select.addEventListener('change', () => updateFinalPage()));
       form.append(statWrap);
 
       categoryKeys.forEach((key) => {
@@ -2402,6 +2706,7 @@
         categories[key].skills.forEach((skill) => {
           const source = skillInputs.find((input) => input.name === skill);
           const input = makeSkillInput(skill, key, Number(source.value), 'final');
+          input.min = String(stats[key]); // the floor is the stat, so the bonus points on this skill are value minus stat
           finalSkillInputs.push(input);
           list.append(input.closest('.final-skill-row'));
         });
@@ -2452,19 +2757,43 @@
       return perceive >= 50 ? '1d10' : perceive >= 40 ? '1d8' : perceive >= 35 ? '1d6' : perceive >= 30 ? '1d4' : '1d2';
     }
 
-    function updateFinalPage() {
+    function updateFinalPage(active) {
       if (!finalReady) return;
       const currentPerkCost = perkPointsSpent();
       if (currentPerkCost !== finalPerkPointSnapshot) {
         finalReserve.value = String(Math.max(0, (Number(finalReserve.value) || 0) + finalPerkPointSnapshot - currentPerkCost));
         finalPerkPointSnapshot = currentPerkCost;
       }
-      const currentStats = Object.fromEntries(finalStatSelects.map((select) => [select.name, Number(select.value)]));
+      // While a stat is being swapped its select can be blank for a moment: keep its last real value so nothing else shifts.
+      finalLastStats = finalLastStats || { ...stats };
+      const currentStats = Object.fromEntries(finalStatSelects.map((select) => [select.name, select.value ? Number(select.value) : (finalLastStats[select.name] || 0)]));
+      Object.assign(finalLastStats, currentStats);
+      if (finalStatSelects.every((select) => select.value)) {
+        categoryKeys.forEach((key) => {
+          const value = currentStats[key];
+          if (stats[key] === value) return;
+          skillInputs.filter((input) => input.dataset.category === key).forEach((input) => {
+            input.value = String(Math.max(value, Math.min(80, Number(input.value) + value - Number(input.min || 0))));
+            input.min = String(value);
+          });
+          stats[key] = value;
+          const earlier = initialStatSelects.find((select) => select.name === key);
+          if (earlier) earlier.value = String(value);
+        });
+        updateUniqueOptions(statsFields);
+        updateSkills();
+      }
       updateUniqueOptions(document.getElementById('final-form'));
       const fullBudget = budgetFor(currentStats);
       const budget = Math.max(0, fullBudget - perkPointsSpent());
-      finalSkillInputs.forEach((input) => { input.min = String(currentStats[input.dataset.category] || 0); });
-      const totals = clampAllocation(finalSkillInputs, finalReserve, budget);
+      // Changing a major stat moves that group's floor; keep each skill's bonus points the same instead of dropping them.
+      finalSkillInputs.forEach((input) => {
+        const newMin = currentStats[input.dataset.category] || 0;
+        const oldMin = Number(input.min || 0);
+        if (newMin && oldMin && newMin !== oldMin && input.value !== '') input.value = String(Math.max(newMin, Math.min(80, Number(input.value) + newMin - oldMin)));
+        if (newMin) input.min = String(newMin);
+      });
+      const totals = clampAllocation(finalSkillInputs, finalReserve, budget, active instanceof HTMLElement ? active : null);
       finalSkillInputs.forEach((input) => {
         const message = input.value !== '' && input.validity.rangeUnderflow ? `Too low: minimum is ${input.min} (${categories[input.dataset.category].label}).` : input.value !== '' && input.validity.rangeOverflow && Number(input.max) >= 80 ? 'Too high: maximum is 80.' : '';
         document.getElementById(`error-${input.id}`).textContent = message;
@@ -2472,10 +2801,11 @@
         document.getElementById(input.dataset.hardOutput).textContent = input.value === '' ? '' : String(Math.ceil(Number(input.value) / 2));
         document.getElementById(input.dataset.extremeOutput).textContent = input.value === '' ? '' : String(Math.ceil(Number(input.value) / 5));
       });
+      showCappedNotice(totals);
       categoryKeys.forEach((key) => {
         document.getElementById(`final-heading-${key}`).textContent = `${categories[key].label} (${categories[key].short} ${currentStats[key] || '—'})`;
       });
-      document.getElementById('final-total').textContent = `Points accounted for: ${totals.total + perkPointsSpent()} / ${fullBudget} (${perkPointsSpent()} spent on perks and equipment)`;
+      document.getElementById('final-total').textContent = `Skills ${totals.skillSpent} + perks and equipment ${perkPointsSpent()} + reserve ${totals.reserveSpent} = ${totals.skillSpent + perkPointsSpent() + totals.reserveSpent} of ${fullBudget} points`;
       const bludgeonPerks = perkNames(bludgeonPerkIds);
       const throwPerks = perkNames(throwPerkIds);
       const firearmPerks = perkNames(firearmPerkIds);
@@ -2500,7 +2830,6 @@
       document.getElementById('save-character-button').disabled = !valid;
       document.getElementById('final-error').textContent = valid ? '' : invalidStats ? 'Choose a unique value for each major stat.' : invalidSkills ? 'Correct the highlighted skill values.' : invalidDetails ? 'Complete the character details.' : `Use exactly ${budget} points across skills and remaining reserve after perk costs.`;
       document.getElementById('print-button').disabled = !valid;
-      document.getElementById('print-safari-button').disabled = !valid;
     }
 
     function preparePrintSheet() {
@@ -2821,85 +3150,71 @@
         'bludgeon-up-close', 'thrower', 'second-amendment', 'highest-caliber',
         'forty-seven', 'spray-and-pray', 'higher-caliber', 'archer', 'swordsman', 'harley', 'hippocratic-oath'
       ]);
+      // Perks are sorted by action type first (Action, Reaction, Move, Stress), then grouped by perk tree.
+      const typeBuckets = [
+        { key: 'action', title: 'Action perks', test: (t) => /\b(?:you can|you may|roll|make an attack|attack with|strike|throw|shoot|fire|block)\b/i.test(t), tree: new Map() },
+        { key: 'reaction', title: 'Reaction perks', test: (t) => /\breaction\b|counter.attack|counter attack|opportunity attack/i.test(t), tree: new Map() },
+        { key: 'move', title: 'Move perks', test: (t) => /\b(?:move|movement|squares?|dodge|prone|fall|tumbling|getaway|footwork)\b/i.test(t), tree: new Map() },
+        { key: 'stress', title: 'Stress perks', test: (t) => /\bstress\b|\bSD\b/i.test(t), tree: new Map() },
+        { key: 'other', title: 'Other perks', test: () => false, tree: new Map() }
+      ];
+      const classifyOrder = ['stress', 'reaction', 'action', 'move'];
+      const passiveByTree = new Map();
+      const explicitDurationPattern = /\b(?:a\s+half\s+(?:an?\s+)?|half\s+(?:an?\s+)?|quarter\s+(?:an?\s+)?|(?:\d+(?:\s*\/\s*\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an)\s*-?\s*)(?:hours?|hrs?|minutes?|days?)\b/i;
       printTreeSources.forEach(([titleText, perkIds, sourceTree]) => {
         const chosen = perkIds.filter((perk) => selectedPerks.has(perk) && !equipmentOnlyPerkIds.has(perk));
-        if (!chosen.length) return;
-        const perks = document.createElement('section');
-        perks.className = 'print-perk-section';
-        const headingRow = document.createElement('div');
-        headingRow.className = 'print-perk-heading-row';
-        const perksTitle = document.createElement('h2');
-        perksTitle.textContent = titleText;
-        headingRow.append(perksTitle);
-        const passiveSummary = document.createElement('p');
-        passiveSummary.className = 'print-perk-passive-summary';
-        headingRow.append(passiveSummary);
-        perks.append(headingRow);
-        const columns = document.createElement('div');
-        columns.className = 'print-perk-columns';
-        const perkBuckets = [
-          { key: 'stress', title: 'Stress dice', test: (text) => /\bstress\b|\bSD\b/i.test(text), entries: [] },
-          { key: 'reaction', title: 'Reactions', test: (text) => /\breaction\b|counter.attack|counter attack|opportunity attack/i.test(text), entries: [] },
-          { key: 'action', title: 'Actions', test: (text) => /\b(?:you can|you may|roll|make an attack|attack with|strike|throw|shoot|fire|block)\b/i.test(text), entries: [] },
-          { key: 'move', title: 'Move perks', test: (text) => /\b(?:move|movement|squares?|dodge|prone|fall|tumbling|getaway|footwork)\b/i.test(text), entries: [] },
-          { key: 'other', title: 'Other perks', test: () => false, entries: [] }
-        ];
-        const otherBucket = perkBuckets.find((bucket) => bucket.key === 'other');
-        const explicitDurationPattern = /\b(?:a\s+half\s+(?:an?\s+)?|half\s+(?:an?\s+)?|quarter\s+(?:an?\s+)?|(?:\d+(?:\s*\/\s*\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an)\s*-?\s*)(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|days?|weeks?)\b/i;
-        const passiveBenefits = [];
         const sourceNodes = new Map([...sourceTree.querySelectorAll('.perk-node[data-perk]')].map((node) => [node.dataset.perk, node]));
         chosen.forEach((perkId) => {
           const sourceNode = sourceNodes.get(perkId);
           if (!sourceNode) return;
           const perkName = sourceNode.querySelector('.perk-name')?.textContent.trim() || perkId;
-          const descriptionText = sourceNode.querySelector('.perk-description')?.textContent.trim() || '';
-          const benefitText = descriptionText;
+          const text = sourceNode.querySelector('.perk-description')?.textContent.trim() || '';
           const customPerk = titleText === 'Custom' ? customPerks.find((perk) => `custom-${perk.id}` === perkId) : null;
-          const matchingBucket = reactionPerkIds.includes(perkId)
-            ? perkBuckets.find((bucket) => bucket.key === 'reaction')
-            : explicitDurationPattern.test(descriptionText)
-            ? otherBucket
-            : customPerk
-              ? perkBuckets.find((bucket) => bucket.key === customPerk.category)
-                : perkBuckets.find((bucket) => bucket.test(descriptionText));
-          if (!matchingBucket) {
-            passiveBenefits.push(`${perkName}: ${benefitText}`);
-            return;
-          }
-          matchingBucket.entries.push({ perkName, benefitText });
+          let key;
+          if (reactionPerkIds.includes(perkId)) key = 'reaction';
+          else if (explicitDurationPattern.test(text)) key = 'other';
+          else if (customPerk) key = typeBuckets.some((b) => b.key === customPerk.category) ? customPerk.category : 'other';
+          else key = classifyOrder.find((k) => typeBuckets.find((b) => b.key === k).test(text)) || null;
+          const target = key ? typeBuckets.find((b) => b.key === key).tree : passiveByTree;
+          if (!target.has(titleText)) target.set(titleText, []);
+          target.get(titleText).push({ perkName, text });
         });
-        const populatedBucketCount = perkBuckets.filter((bucket) => bucket.entries.length).length;
-        if (populatedBucketCount) columns.style.gridTemplateColumns = `repeat(${populatedBucketCount}, minmax(0, 1fr))`;
-        if (passiveBenefits.length) {
-          const passiveLabel = document.createElement('strong');
-          passiveLabel.textContent = 'Passive benefits: ';
-          passiveSummary.append(passiveLabel, document.createTextNode(passiveBenefits.join('; ')));
-        }
-        perkBuckets.forEach((bucket) => {
-          if (!bucket.entries.length) return;
-          const column = document.createElement('section');
-          column.className = 'print-perk-column';
-          const heading = document.createElement('h3');
-          heading.textContent = bucket.title;
+      });
+      const buildPerkSection = (title, treeMap) => {
+        if (![...treeMap.values()].some((list) => list.length)) return;
+        const section = document.createElement('section');
+        section.className = 'print-perk-section';
+        const h2 = document.createElement('h2');
+        h2.textContent = title;
+        section.append(h2);
+        const groups = document.createElement('div');
+        groups.className = 'print-perk-tree-groups';
+        treeMap.forEach((entries, treeName) => {
+          const group = document.createElement('div');
+          group.className = 'print-perk-tree-group';
+          const small = document.createElement('h4');
+          small.className = 'print-perk-tree-title';
+          small.textContent = treeName;
           const list = document.createElement('ul');
           list.className = 'print-perk-list';
-          bucket.entries.forEach(({ perkName, benefitText }) => {
+          entries.forEach(({ perkName, text }) => {
             const item = document.createElement('li');
             const name = document.createElement('strong');
             name.textContent = perkName;
             const description = document.createElement('span');
             description.className = 'print-perk-description';
-            description.textContent = benefitText;
+            description.textContent = text;
             item.append(name, document.createTextNode(' — '), description);
             list.append(item);
           });
-          column.append(heading, list);
-          columns.append(column);
+          group.append(small, list);
+          groups.append(group);
         });
-        if (!passiveBenefits.length && !columns.children.length) return;
-        perks.append(columns);
-        perksGrid.append(perks);
-      });
+        section.append(groups);
+        perksGrid.append(section);
+      };
+      typeBuckets.forEach((bucket) => buildPerkSection(bucket.title, bucket.tree));
+      buildPerkSection('Passive benefits', passiveByTree);
       pageTwo.append(perksGrid);
       // Lay the content out on fixed-size pages, each with its own border, so the border never drops off.
       const groupTwo = [];
@@ -2927,16 +3242,47 @@
         sheet.append(page);
         return inner;
       };
-      groups.forEach((blocks) => {
-        let inner = newPage();
-        blocks.forEach((block) => {
-          inner.append(block);
-          if (inner.scrollHeight > inner.clientHeight + 1 && inner.children.length > 1) {
-            block.remove();
-            inner = newPage();
-            inner.append(block);
+      const overflows = (el) => el.scrollHeight > el.clientHeight + 1;
+      // Place a block; if it does not fit, push it to a fresh page, and if it is taller than a whole
+      // page, split it by its children so nothing is ever clipped and the border stays intact.
+      function place(block, state) {
+        state.inner.append(block);
+        if (!overflows(state.inner)) return;
+        if (state.inner.children.length > 1) {
+          block.remove();
+          state.inner = newPage();
+          state.inner.append(block);
+          if (!overflows(state.inner)) return;
+        }
+        const kids = [...block.children];
+        if (kids.length < 2) return;
+        block.replaceChildren();
+        let shell = block;
+        kids.forEach((kid) => {
+          shell.append(kid);
+          if (overflows(state.inner)) {
+            if (shell.children.length > 1) {
+              kid.remove();
+              state.inner = newPage();
+              const next = block.cloneNode(false);
+              state.inner.append(next);
+              shell = next;
+              shell.append(kid);
+            }
+            if (overflows(state.inner) && kid.children.length > 1) {
+              // A single child is still too tall: split that one too.
+              kid.remove();
+              const holder = shell;
+              const sub = { inner: state.inner };
+              place(kid, { get inner() { return sub.inner; }, set inner(v) { sub.inner = v; state.inner = v; } });
+              void holder;
+            }
           }
         });
+      }
+      groups.forEach((blocks) => {
+        const state = { inner: newPage() };
+        blocks.forEach((block) => place(block, state));
       });
     }
 
@@ -3061,6 +3407,7 @@
         perks: [...selectedPerks],
         inventoryChoices: { ...inventoryChoices },
         equipment: equipment.map((entry) => ({ ...entry, traits: [...(entry.traits || [])] })),
+        customItems: customItems.map((item) => ({ ...item })),
         customPerks: customPerks.map((perk) => ({ ...perk })),
         savedAt: new Date().toISOString()
       };
@@ -3078,7 +3425,7 @@
       try {
         writeSavedCharacters(saved);
         activeSaveId = id;
-        document.getElementById('save-status').textContent = 'Character saved in this browser.';
+        document.getElementById('save-status').textContent = index >= 0 ? 'Changes saved to this character.' : 'Character saved in this browser.';
         document.getElementById('save-status').classList.remove('error');
         renderSavedCharacters();
       } catch (error) {
@@ -3113,6 +3460,8 @@
         const storedPreset = timePeriods.find((period) => period.id === storedPeriod?.id) || timePeriods[0];
         updateTimePeriod(storedPreset);
       }
+      lastBuiltName = (character.name || '').trim();
+      document.getElementById('new-character-button').hidden = false;
       document.getElementById('name').value = character.name || '';
       document.getElementById('occupation').value = character.occupation || '';
       document.getElementById('age').value = character.age ?? '';
@@ -3124,9 +3473,12 @@
       customPerks.forEach(registerCustomPerk);
       selectedPerks = new Set((character.perks || []).filter((perk) => perkDefinitions[perk]));
       inventoryChoices = { ...(character.inventoryChoices || {}) };
+      (Array.isArray(character.customItems) ? character.customItems : []).forEach((item) => {
+        if (item && item.id && item.name && !catalogById[item.id]) { customItems.push({ ...item }); registerCustomItem({ ...item }); }
+      });
       equipment = (Array.isArray(character.equipment) ? character.equipment : [])
         .filter((entry) => entry && catalogById[entry.itemId] && equipmentQualities.some((q) => q.id === entry.quality))
-        .map((entry) => ({ itemId: entry.itemId, quality: entry.quality, quantity: Math.max(1, Math.round(Number(entry.quantity) || 1)), traits: Array.isArray(entry.traits) ? entry.traits.filter((id) => traitById(id)) : [] }));
+        .map((entry) => ({ itemId: entry.itemId, quality: entry.quality, quantity: Math.max(1, Math.round(Number(entry.quantity) || 1)), traits: Array.isArray(entry.traits) ? entry.traits.filter((id) => traitById(id)) : [], ...(Number.isFinite(entry.costOverride) ? { costOverride: entry.costOverride } : {}) }));
       initialStatSelects.forEach((select) => { select.value = String(stats[select.name]); });
       updateUniqueOptions(statsFields);
       buildSkills();
@@ -3176,7 +3528,9 @@
       document.getElementById('final-screen').scrollIntoView({ block: 'start' });
     }
 
+    document.getElementById('custom-item-form').addEventListener('submit', (event) => { event.preventDefault(); addCustomItemFromForm(event.currentTarget); });
     document.getElementById('save-character-button').addEventListener('click', saveCurrentCharacter);
+    document.getElementById('new-character-button').addEventListener('click', () => { if (confirm('Start a new character? Anything you have not saved will be lost.')) location.reload(); });
     renderSavedCharacters();
     document.querySelectorAll('.back-button').forEach((button) => button.addEventListener('click', () => {
       const current = button.closest('section');
@@ -3222,7 +3576,6 @@
       try { window.print(); }
       catch (error) { document.getElementById('final-error').textContent = 'Printing is not available in this browser. Open this page in Safari or Chrome and try again.'; }
     }
-    document.getElementById('print-button').addEventListener('click', () => { if (buildSheetForPrint()) safePrint(); });
 
     // Safari path: show the pages on screen first (so you can see the border on every sheet), then print from there.
     const printPreview = document.getElementById('print-preview');
@@ -3245,7 +3598,7 @@
     }
     function closePreview() { printPreview.hidden = true; document.body.style.overflow = ''; }
     window.addEventListener('resize', fitPreview);
-    document.getElementById('print-safari-button').addEventListener('click', () => { if (buildSheetForPrint()) openPreview(); });
+    document.getElementById('print-button').addEventListener('click', () => { if (buildSheetForPrint()) openPreview(); });
     document.getElementById('pv-print').addEventListener('click', safePrint);
     document.getElementById('pv-close').addEventListener('click', closePreview);
     window.addEventListener('afterprint', () => { /* keep the preview open so you can print again */ });
@@ -3255,7 +3608,7 @@
     (function () {
       const order = ['character-screen', 'stats-screen', 'skills-screen', 'perks-screen', 'inventory-screen', 'final-screen'];
       const steps = [...document.querySelectorAll('.stepper li')];
-      function sync() {
+      let sync = function () {
         const current = order.findIndex((id) => !document.getElementById(id).hidden);
         steps.forEach((li, i) => {
           li.classList.toggle('is-current', i === current);
@@ -3271,6 +3624,39 @@
         note.textContent = `Requires: ${required.map((id) => perkNameById(id)).join(', ')}`;
         button.insertBefore(note, button.querySelector('.perk-cost'));
       });
+      // Clickable tabs: go back freely; going forward runs each screen's own Continue check and stops at the first one that still needs something.
+      let furthest = 0;
+      const visible = () => order.findIndex((id) => !document.getElementById(id).hidden);
+      function jump(target) {
+        const cur = visible();
+        if (cur < 0 || target === cur) return;
+        if (target < cur) {
+          order.forEach((id) => { document.getElementById(id).hidden = true; });
+          const el = document.getElementById(order[target]);
+          el.hidden = false;
+          if (order[target] === 'perks-screen' && typeof updatePerkTree === 'function') updatePerkTree();
+          if (order[target] === 'inventory-screen' && typeof renderPerkInventory === 'function') renderPerkInventory();
+          el.scrollIntoView({ block: 'start' });
+          return;
+        }
+        // Forward: reuse each screen's own Continue button so its validation still runs.
+        const next = { 'perks-screen': 'to-inventory-button', 'inventory-screen': 'inventory-continue-button' };
+        let guard = 0;
+        while (visible() < target && guard++ < 6) {
+          const btn = next[order[visible()]] ? document.getElementById(next[order[visible()]]) : document.querySelector('#' + order[visible()] + ' button[type="submit"]');
+          const before = visible();
+          if (!btn) break;
+          btn.click();
+          if (visible() === before) break;
+        }
+      }
+      steps.forEach((li, i) => {
+        li.tabIndex = 0; li.setAttribute('role', 'button');
+        li.addEventListener('click', () => jump(i));
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(i); } });
+      });
+      const baseSync = sync;
+      sync = function () { baseSync(); const c = visible(); if (c > furthest) furthest = c; steps.forEach((li, i) => { li.classList.toggle('is-reachable', i <= furthest); li.title = i === c ? 'You are here' : 'Go to ' + li.textContent.trim(); }); };
       new MutationObserver(sync).observe(document.querySelector('main'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
       sync();
     })();
